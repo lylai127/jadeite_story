@@ -1,0 +1,4804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>現代玉器生命史</title>
+
+  <!-- 中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    :root {
+      --bg-primary: #FAF7F0;
+      --bg-immersive: #EDEAE3;
+      --text-heading: #1C1C1A;
+      --text-body: #3A3935;
+      --accent-jade: #7A9B8E;
+      --accent-red: #9E2B25;
+      --accent-gold: #C4A35A;
+      --border-gray: #D3D1C7;
+      --top-bar-height: 54px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+      line-height: 1.85;
+      overflow-x: hidden;
+      padding-top: var(--top-bar-height);
+    }
+
+    /* 四階段入口選單（首頁快速導航） */
+    .stage-entry-menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      animation: btnDramaticIn 1.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stage-entry-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-gray);
+      border-radius: 4px;
+      color: var(--text-heading);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      transition: all 0.25s ease;
+    }
+
+    .stage-entry-link:hover {
+      border-color: var(--accent-jade);
+      background-color: var(--bg-primary);
+      transform: translateY(-2px);
+    }
+
+    /* 頂部章節導航列 */
+    .top-chapter-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--top-bar-height);
+      background-color: rgba(250, 247, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-gray);
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+    }
+
+    .top-chapter-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .top-chapter-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .top-chapter-link .ch-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-jade);
+    }
+
+    .top-chapter-link:hover {
+      background-color: var(--bg-immersive);
+      color: var(--text-heading);
+    }
+
+    .top-chapter-link.is-active {
+      background-color: var(--accent-red);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .top-chapter-link.is-active .ch-num {
+      color: #F7E3C6;
+    }
+
+    /* 畫面大小的宣紙從中間裂開 */
+    .rice-paper-split-overlay {
+      position: fixed;
+      top: var(--top-bar-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1200;
+      pointer-events: none;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .rice-paper-half {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background-color: #F6F2E7;
+      box-shadow: inset 0 0 60px rgba(168, 154, 128, 0.22);
+      will-change: transform;
+    }
+
+    .rice-paper-half.left-sheet {
+      transform-origin: left center;
+      animation: splitPaperLeft 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .rice-paper-half.right-sheet {
+      transform-origin: right center;
+      animation: splitPaperRight 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .tear-edge-svg {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 34px;
+      pointer-events: none;
+    }
+
+    .left-sheet .tear-edge-svg {
+      right: -1px;
+    }
+
+    .right-sheet .tear-edge-svg {
+      left: -1px;
+    }
+
+    @keyframes splitPaperLeft {
+      0%   { transform: translateX(0%) rotate(0deg); }
+      100% { transform: translateX(-104%) rotate(-1.2deg); }
+    }
+
+    @keyframes splitPaperRight {
+      0%   { transform: translateX(0%) rotate(0deg); }
+      100% { transform: translateX(104%) rotate(1.2deg); }
+    }
+
+    /* 側邊圓點導航（僅 hover 顯示黑色標籤框，不因 active 長期顯示） */
+    .side-nav {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .side-nav .nav-label {
+      font-size: 0.75rem;
+      background-color: var(--text-heading);
+      color: var(--bg-primary);
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .side-nav a:hover .nav-label {
+      opacity: 1;
+    }
+
+    .side-nav .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-jade);
+      background-color: var(--bg-primary);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .side-nav a.active .dot {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      transform: scale(1.3);
+    }
+
+    /* 逐項消失動畫 */
+    .hero-item {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .hero-item.vanish {
+      opacity: 0 !important;
+      transform: translateY(-16px) scale(0.96) !important;
+      pointer-events: none;
+    }
+
+    /* 第一層：誇張江南雲煙導入首頁 */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 24px;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .mist-curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 56%;
+      z-index: 8;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, #FFFFFF 0%, #FFFFFF 68%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .mist-curtain.left {
+      left: 0;
+      animation: curtainPartLeft 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .mist-curtain.right {
+      right: 0;
+      animation: curtainPartRight 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes curtainPartLeft {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-115%); }
+    }
+
+    @keyframes curtainPartRight {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(115%); }
+    }
+
+    .jade-halo {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(122, 155, 142, 0.24) 0%,
+        rgba(196, 163, 90, 0.12) 45%,
+        rgba(255, 255, 255, 0) 72%
+      );
+      z-index: 1;
+      pointer-events: none;
+      animation: haloPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloPulse {
+      0%   { transform: scale(0.88); }
+      100% { transform: scale(1.12); }
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      background-image: url('0. Jade_1.webp');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.42;
+      filter: saturate(1.22) contrast(1.06);
+      z-index: 2;
+      pointer-events: none;
+      animation: jadeDramaticReveal 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes jadeDramaticReveal {
+      0%   { transform: scale(1.22); filter: blur(10px) saturate(1.22); }
+      100% { transform: scale(1); filter: blur(0px) saturate(1.22); }
+    }
+
+    .smoke-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .smoke-band {
+      position: absolute;
+      left: -35%;
+      width: 170%;
+      border-radius: 50%;
+      filter: blur(22px);
+    }
+
+    .smoke-band.s1 {
+      top: 10%;
+      height: 140px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.92), rgba(214,228,220,0.68), rgba(255,255,255,0.92), transparent);
+      animation: smokeFlowLeft 16s ease-in-out infinite alternate;
+    }
+
+    .smoke-band.s2 {
+      top: 28%;
+      height: 170px;
+      background: linear-gradient(90deg, transparent, rgba(232,238,233,0.78), rgba(255,255,255,0.95), rgba(224,214,190,0.52), transparent);
+      animation: smokeFlowRight 20s ease-in-out infinite alternate;
+    }
+
+    .smoke-band.s3 {
+      top: 48%;
+      height: 150px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), rgba(196,216,206,0.65), rgba(255,255,255,0.88), transparent);
+      animation: smokeFlowLeft 24s ease-in-out infinite alternate-reverse;
+    }
+
+    .smoke-band.s4 {
+      top: 66%;
+      height: 180px;
+      background: linear-gradient(90deg, transparent, rgba(235,230,218,0.68), rgba(255,255,255,0.95), rgba(214,228,220,0.72), transparent);
+      animation: smokeFlowRight 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .smoke-band.s5 {
+      top: 82%;
+      height: 150px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.96), rgba(220,232,226,0.7), rgba(255,255,255,0.96), transparent);
+      animation: smokeFlowLeft 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes smokeFlowLeft {
+      0%   { transform: translateX(-8%) translateY(0px) scaleY(0.95); }
+      50%  { transform: translateX(4%) translateY(-14px) scaleY(1.08); }
+      100% { transform: translateX(10%) translateY(8px) scaleY(0.98); }
+    }
+
+    @keyframes smokeFlowRight {
+      0%   { transform: translateX(8%) translateY(0px) scaleY(1.05); }
+      50%  { transform: translateX(-5%) translateY(14px) scaleY(0.94); }
+      100% { transform: translateX(-10%) translateY(-8px) scaleY(1.06); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 860px;
+      padding: 36px 28px;
+    }
+
+    .hero-seal {
+      display: inline-block;
+      border: 1.5px solid var(--accent-red);
+      color: var(--accent-red);
+      background-color: rgba(255, 255, 255, 0.92);
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      padding: 4px 14px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      animation: sealDropIn 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sealDropIn {
+      0%   { transform: translateY(-24px) scale(1.15); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--accent-jade);
+      letter-spacing: 0.22em;
+      margin-bottom: 14px;
+      font-weight: 600;
+      animation: subSlideIn 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes subSlideIn {
+      0%   { transform: translateY(18px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+      margin-bottom: 22px;
+      white-space: nowrap;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.95);
+      animation: titleUnveil 1.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes titleUnveil {
+      0%   { letter-spacing: 0.32em; transform: scale(0.92); }
+      100% { letter-spacing: 0.14em; transform: scale(1); }
+    }
+
+    .hero-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 24px;
+      width: 210px;
+      animation: ornamentEnter 1.6s ease;
+    }
+
+    @keyframes ornamentEnter {
+      0%   { width: 40px; }
+      100% { width: 210px; }
+    }
+
+    .hero-ornament span.line {
+      height: 1px;
+      flex: 1;
+      background-color: #5C947A;
+    }
+
+    .hero-ornament span.diamond {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-red);
+      transform: rotate(45deg);
+    }
+
+    .enter-btn {
+      display: inline-block;
+      padding: 13px 40px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      letter-spacing: 0.24em;
+      color: #FFFFFF;
+      background-color: var(--text-heading);
+      border: 1px solid var(--text-heading);
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(28, 28, 26, 0.16);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      animation: btnDramaticIn 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes btnDramaticIn {
+      0%   { transform: translateY(22px) scale(0.92); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .enter-btn:hover {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      z-index: 10;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      color: var(--text-body);
+      background-color: #FFFFFF;
+      padding: 2px 12px;
+      border-radius: 12px;
+    }
+
+    /* 第一層後：純白中逐段點擊浮現 */
+    .white-stage-section {
+      min-height: 100vh;
+      background-color: #FAF7F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .stage-box {
+      max-width: 720px;
+      text-align: center;
+    }
+
+    .stage-kicker-wrap {
+      margin-bottom: 16px;
+    }
+
+    .stage-text {
+      display: none;
+      animation: fadeText 0.95s ease forwards;
+    }
+
+    .stage-text.active {
+      display: block;
+    }
+
+    @keyframes fadeText {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-question {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      color: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+
+    .stage-quote {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .stage-body {
+      font-size: 1.05rem;
+      text-align: justify;
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .stage-body:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-tip {
+      margin-top: 36px;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-jade);
+      border: 1px solid var(--border-gray);
+      padding: 7px 18px;
+      border-radius: 20px;
+    }
+
+    /* 第二層：地圖層 ＋ 緬甸石礦介紹（同一層） */
+    .map-section {
+      min-height: 100vh;
+      background-color: var(--bg-immersive);
+      padding: 72px 24px 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .chapter-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .map-container {
+      position: relative;
+      width: 100%;
+      max-width: 1080px;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    .map-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-marker {
+      position: absolute;
+      transform: translate(-50%, -8px);
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .marker-pin {
+      position: relative;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      border: 2.5px solid var(--bg-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marker-pin::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-red);
+      animation: markerPulse 2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes markerPulse {
+      0%   { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .marker-name {
+      margin-top: 4px;
+      background-color: rgba(28, 28, 26, 0.88);
+      color: var(--bg-primary);
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .mine-scrolly-wrapper {
+      width: 100%;
+      max-width: 920px;
+      margin-top: 52px;
+      padding-top: 42px;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    .mine-scrolly-wrapper .section-header {
+      margin-bottom: 20px;
+    }
+
+    .mine-scrolly-media {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(28, 28, 26, 0.08);
+    }
+
+    .mine-media-panel {
+      display: none;
+      animation: panelReveal 0.45s ease forwards;
+    }
+
+    .mine-media-panel.is-active {
+      display: block;
+    }
+
+    .mine-landscape-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 90vh;
+      background-color: #1C1C1A;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mine-landscape-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .mine-landscape-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    .mine-media-footer {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    .mine-source-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-body);
+    }
+
+    .mine-photo-description {
+      margin-top: 5px;
+      font-size: 0.92rem;
+      color: var(--text-heading);
+      line-height: 1.6;
+    }
+
+    .mine-scroll-triggers {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .mine-step-trigger {
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--border-gray);
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mine-step-trigger.is-active {
+      background-color: var(--accent-red);
+      transform: scaleY(1.2);
+    }
+
+    /* 切割層：Scrollama Sidecar */
+    .cutting-section {
+      background-color: var(--bg-primary);
+      padding: 88px 24px 110px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .cutting-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .cutting-lead-desc {
+      max-width: 920px;
+      margin: 0 auto 36px;
+      background-color: rgba(237, 234, 227, 0.55);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--accent-jade);
+      border-radius: 6px;
+      padding: 20px 24px;
+      font-size: 1rem;
+      color: var(--text-body);
+      text-align: justify;
+      line-height: 1.9;
+    }
+
+    .cutting-lead-desc p + p {
+      margin-top: 14px;
+    }
+
+    .sidecar-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(460px, 1.55fr);
+      gap: 36px;
+      align-items: start;
+      position: relative;
+    }
+
+    .scrolly-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 8px 0;
+    }
+
+    .scrolly-step {
+      background-color: rgba(250, 247, 240, 0.95);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--border-gray);
+      border-radius: 6px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(28, 28, 26, 0.04);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .scrolly-step.is-active {
+      border-color: var(--accent-jade);
+      border-left-color: var(--accent-red);
+      box-shadow: 0 12px 28px rgba(28, 28, 26, 0.09);
+      transform: translateX(4px);
+    }
+
+    .step-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-jade);
+      margin-bottom: 6px;
+    }
+
+    .scrolly-step.is-active .step-counter {
+      color: var(--accent-red);
+    }
+
+    .step-text {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      text-align: justify;
+      min-height: 24px;
+    }
+
+    .scrolly-media {
+      position: sticky;
+      top: calc(var(--top-bar-height) + 24px);
+      background-color: var(--bg-immersive);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      padding: 26px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(28, 28, 26, 0.06);
+    }
+
+    .media-panel {
+      display: none;
+      animation: panelReveal 0.45s ease forwards;
+    }
+
+    .media-panel.is-active {
+      display: block;
+    }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .video-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background-color: #1C1C1A;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-title-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--text-heading);
+      font-size: 0.95rem;
+    }
+
+    .single-specimen-frame {
+      width: 100%;
+      min-height: 340px;
+      max-height: 66vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .single-specimen-frame img,
+    .single-specimen-frame video {
+      max-width: 100%;
+      max-height: 66vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cutting-placeholder-box {
+      width: 100%;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px;
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(122, 155, 142, 0.08),
+        rgba(122, 155, 142, 0.08) 12px,
+        rgba(250, 247, 240, 0.85) 12px,
+        rgba(250, 247, 240, 0.85) 24px
+      );
+      color: var(--text-heading);
+    }
+
+    .cutting-placeholder-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 3px;
+      background-color: var(--accent-jade);
+      color: var(--bg-primary);
+    }
+
+    .cutting-placeholder-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .cutting-placeholder-tip {
+      font-size: 0.84rem;
+      color: #6B6962;
+    }
+
+    .media-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .photo-source-label {
+      font-size: 0.86rem;
+      color: var(--text-body);
+    }
+
+    .media-tag {
+      background-color: var(--accent-gold);
+      color: var(--bg-primary);
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* 畫稿層：從料至器 + 日光檢視影片 + Swipe 前後對比器 */
+    .sketch-section {
+      background-color: var(--bg-immersive);
+      padding: 88px 24px 116px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .sketch-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .sketch-intro-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--accent-jade);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      text-align: justify;
+      box-shadow: 0 6px 20px rgba(28, 28, 26, 0.04);
+    }
+
+    .sketch-artist-highlight {
+      display: inline-block;
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      background-color: rgba(158, 43, 37, 0.08);
+      border-left: 4px solid var(--accent-red);
+      padding: 6px 14px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .sketch-intro-body {
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--text-body);
+    }
+
+    .jade-display-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 28px rgba(28, 28, 26, 0.07);
+    }
+
+    .jade-display-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.72fr) minmax(280px, 1.28fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .jade-video-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      max-height: 620px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #1C1C1A;
+      border: 1px solid var(--border-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jade-video-wrap video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      background-color: #1C1C1A;
+    }
+
+    .jade-display-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .jade-daylight-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.85;
+      border-left: 3px solid var(--accent-jade);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .jade-daylight-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .jade-crack-detail {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-body);
+      border-left-color: rgba(158, 43, 37, 0.45);
+    }
+
+    .jade-source-label {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: #6B6962;
+      letter-spacing: 0.04em;
+    }
+
+    .jade-pause-callout {
+      display: none;
+      background-color: rgba(158, 43, 37, 0.06);
+      border: 1px solid rgba(158, 43, 37, 0.28);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 6px;
+      padding: 14px 16px;
+      animation: panelReveal 0.35s ease forwards;
+    }
+
+    .jade-pause-callout.is-visible {
+      display: block;
+    }
+
+    .jade-crack-note {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--text-heading);
+      margin-bottom: 12px;
+    }
+
+    .jade-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .jade-continue-btn {
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      background-color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .jade-continue-btn:hover {
+      background-color: var(--text-heading);
+      border-color: var(--text-heading);
+      transform: translateY(-1px);
+    }
+
+    .jade-replay-btn {
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-heading);
+      background-color: var(--bg-immersive);
+      border: 1px solid var(--border-gray);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .jade-replay-btn:hover {
+      border-color: var(--accent-jade);
+      color: var(--accent-red);
+    }
+
+    .pair-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pair-tab-btn {
+      padding: 9px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+      color: var(--text-heading);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pair-tab-btn:hover {
+      border-color: var(--accent-jade);
+    }
+
+    .pair-tab-btn.active {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      color: var(--bg-primary);
+      font-weight: 700;
+    }
+
+    .swipe-stage-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(28, 28, 26, 0.07);
+    }
+
+    .swipe-labels-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .label-left {
+      color: var(--accent-jade);
+    }
+
+    .label-right {
+      color: var(--accent-red);
+    }
+
+    .swipe-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+      max-height: 62vh;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+      background-color: #E5E1D6;
+      user-select: none;
+      touch-action: none;
+      --split: 50%;
+    }
+
+    .swipe-layer-right {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #E8E4DA;
+    }
+
+    .swipe-layer-left {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F2EFE7;
+      z-index: 2;
+    }
+
+    .swipe-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+    }
+
+    .swipe-photo.shift-right {
+      object-position: 53% center;
+    }
+
+    .placeholder-canvas {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .placeholder-canvas.sketch-bg {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(122, 155, 142, 0.08),
+        rgba(122, 155, 142, 0.08) 12px,
+        rgba(250, 247, 240, 0.7) 12px,
+        rgba(250, 247, 240, 0.7) 24px
+      );
+      color: var(--text-heading);
+    }
+
+    .placeholder-canvas.finished-bg {
+      background: radial-gradient(circle at 50% 45%, rgba(196, 163, 90, 0.16), rgba(122, 155, 142, 0.14) 70%);
+      color: var(--text-heading);
+    }
+
+    .placeholder-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 3px;
+      color: var(--bg-primary);
+    }
+
+    .sketch-bg .placeholder-badge {
+      background-color: var(--accent-jade);
+    }
+
+    .finished-bg .placeholder-badge {
+      background-color: var(--accent-red);
+    }
+
+    .placeholder-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .placeholder-path {
+      font-size: 0.82rem;
+      color: #6B6962;
+    }
+
+    .swipe-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      transform: translateX(-50%);
+      width: 3px;
+      background-color: var(--accent-red);
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(28, 28, 26, 0.35);
+    }
+
+    .swipe-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--split);
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-primary);
+      border: 2.5px solid var(--accent-red);
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      z-index: 6;
+      cursor: ew-resize;
+      box-shadow: 0 4px 14px rgba(28, 28, 26, 0.25);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .swipe-handle:hover {
+      background-color: var(--accent-red);
+      color: var(--bg-primary);
+    }
+
+    .swipe-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+      margin: 0;
+    }
+
+    .swipe-caption-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-gray);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .swipe-hint {
+      font-size: 0.8rem;
+      color: var(--accent-jade);
+      font-weight: 700;
+    }
+
+    /* 第四層：雕刻 — 從璞到器 */
+    .carving-section {
+      background-color: var(--bg-primary);
+      padding: 88px 24px 116px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .carving-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .carving-lead-box {
+      max-width: 920px;
+      margin: 0 auto 38px;
+      background-color: rgba(237, 234, 227, 0.55);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 8px;
+      padding: 24px 28px;
+      font-size: 1rem;
+      color: var(--text-body);
+      text-align: justify;
+      line-height: 1.95;
+      box-shadow: 0 6px 20px rgba(28, 28, 26, 0.04);
+    }
+
+    .carving-lead-box p + p {
+      margin-top: 14px;
+    }
+
+    .carving-stage-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 2px 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      color: var(--bg-primary);
+      background-color: var(--accent-jade);
+    }
+
+    .carving-step.is-active .carving-stage-badge {
+      background-color: var(--accent-red);
+    }
+
+    .carving-step-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .carving-media-sticky {
+      position: sticky;
+      top: calc(var(--top-bar-height) + 24px);
+      background-color: var(--bg-immersive);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      padding: 26px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(28, 28, 26, 0.06);
+    }
+
+    .carving-media-panel {
+      display: none;
+      animation: panelReveal 0.45s ease forwards;
+    }
+
+    .carving-media-panel.is-active {
+      display: block;
+    }
+
+    .hotspot-wrapper {
+      margin-top: 76px;
+      padding-top: 56px;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    .hotspot-stage-card {
+      max-width: 1060px;
+      margin: 0 auto;
+      background-color: var(--bg-immersive);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(28, 28, 26, 0.07);
+    }
+
+    .hotspot-canvas {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 320px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+      background-color: var(--bg-primary);
+    }
+
+    .hotspot-canvas img.hotspot-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hotspot-pulse {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: var(--bg-primary);
+      border: 2.5px solid var(--bg-primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(28, 28, 26, 0.35);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .hotspot-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-red);
+      animation: hotspotRing 2s infinite;
+    }
+
+    @keyframes hotspotRing {
+      0%   { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .hotspot-pin:hover .hotspot-pulse,
+    .hotspot-pin.active .hotspot-pulse {
+      background-color: var(--text-heading);
+      transform: scale(1.12);
+    }
+
+    .hotspot-pill {
+      background-color: rgba(28, 28, 26, 0.9);
+      color: var(--bg-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .hotspot-footer-bar {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-gray);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .hotspot-guide-text {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: var(--text-body);
+      text-align: center;
+    }
+
+    .machine-magnifier-box {
+      margin-top: 16px;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      background-color: var(--bg-immersive);
+      padding: 14px;
+    }
+
+    .machine-magnifier-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .machine-magnifier-canvas {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+      background-color: var(--bg-primary);
+    }
+
+    .machine-magnifier-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sub-hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 3px;
+    }
+
+    /* 標記文字顯示在圓點左側（避免與右方標記重疊） */
+    .sub-hotspot-pin.label-left {
+      flex-direction: row-reverse;
+      transform: translate(-50%, -50%);
+    }
+
+    .sub-hotspot-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: var(--bg-primary);
+      border: 2px solid var(--bg-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(28, 28, 26, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sub-hotspot-pin:hover .sub-hotspot-dot,
+    .sub-hotspot-pin.is-selected .sub-hotspot-dot {
+      background-color: var(--text-heading);
+      transform: scale(1.12);
+    }
+
+    .sub-hotspot-label {
+      background-color: rgba(28, 28, 26, 0.9);
+      color: var(--bg-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .sub-hotspot-detail-panel {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-left: 3px solid var(--accent-red);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .sub-hotspot-detail-panel img {
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      margin: 10px auto 4px;
+      border: 1px solid var(--border-gray);
+    }
+
+    /* 第五層：拋光 — 影片 5. jade display */
+    .polishing-section {
+      background-color: var(--bg-immersive);
+      padding: 88px 24px 116px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .polishing-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .polishing-lead-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+      color: var(--text-body);
+      text-align: justify;
+      line-height: 1.9;
+      box-shadow: 0 6px 20px rgba(28, 28, 26, 0.04);
+    }
+
+    .polishing-video-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(28, 28, 26, 0.07);
+    }
+
+    .polishing-video-frame {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #1C1C1A;
+      border: 1px solid var(--border-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polishing-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background-color: #1C1C1A;
+    }
+
+    /* 銷售與流通章節（Chart.js 價格對比圖表 + Swiper.js 市場實景幻燈片） */
+    .trade-section {
+      background-color: var(--bg-immersive);
+      padding: 88px 24px 116px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .trade-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .trade-lead-card {
+      max-width: 920px;
+      margin: 0 auto 36px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--accent-jade);
+      border-radius: 8px;
+      padding: 22px 26px;
+      font-size: 1rem;
+      color: var(--text-body);
+      text-align: justify;
+      line-height: 1.9;
+      box-shadow: 0 6px 20px rgba(28, 28, 26, 0.04);
+    }
+
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .trade-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(28, 28, 26, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trade-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .trade-card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .trade-mode-btns {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .trade-mode-btn {
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-gray);
+      background-color: var(--bg-immersive);
+      color: var(--text-heading);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .trade-mode-btn.is-active {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trade-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-gray);
+      font-size: 0.82rem;
+      color: #6B6962;
+      line-height: 1.65;
+    }
+
+    .market-swiper {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+      background-color: var(--bg-primary);
+      padding-bottom: 30px;
+    }
+
+    .market-slide-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .market-slide-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .market-slide-caption {
+      padding: 12px 14px 6px;
+      background-color: var(--bg-primary);
+      border-top: 1px solid var(--border-gray);
+      font-size: 0.88rem;
+      color: var(--text-heading);
+      line-height: 1.65;
+    }
+
+    .market-swiper .swiper-pagination {
+      bottom: 6px;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: var(--accent-red);
+      background: rgba(250, 247, 240, 0.88);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gray);
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--accent-red);
+    }
+
+    /* 第六層：現代生命意義（照片放大版） */
+    .life-meaning-section {
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+      padding: 88px 24px 116px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .life-meaning-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-width: 960px;
+      margin: 0 auto;
+      line-height: 0;
+    }
+
+    .quad-card {
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+      grid-column: span 2;
+    }
+
+    .quad-card:nth-child(-n+2) {
+      grid-column: span 3;
+    }
+
+    .quad-photo-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-immersive);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.5;
+    }
+
+    .quad-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .quad-card:hover .quad-photo-box img {
+      transform: scale(1.045);
+    }
+
+    .quad-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px;
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(122, 155, 142, 0.08),
+        rgba(122, 155, 142, 0.08) 12px,
+        rgba(237, 234, 227, 0.9) 12px,
+        rgba(237, 234, 227, 0.9) 24px
+      );
+      color: var(--text-heading);
+    }
+
+    .life-focus-view {
+      display: none;
+      grid-template-columns: minmax(320px, 1.06fr) minmax(300px, 1.04fr);
+      gap: 40px;
+      align-items: center;
+      animation: panelReveal 0.4s ease forwards;
+    }
+
+    .life-focus-view.is-active {
+      display: grid;
+    }
+
+    .life-left-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .life-main-photo-wrap {
+      width: 100%;
+      max-width: 490px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--bg-immersive);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(28, 28, 26, 0.08);
+    }
+
+    .life-main-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .life-source-box {
+      width: 100%;
+      max-width: 490px;
+      border: 1px solid #D8D8D6;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #6B6962;
+      background-color: transparent;
+      text-align: center;
+    }
+
+    .life-other-thumbs {
+      width: 100%;
+      max-width: 490px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      line-height: 0;
+    }
+
+    .life-thumb-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+    }
+
+    .life-thumb-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-immersive);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      color: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.4;
+      transition: opacity 0.2s ease;
+    }
+
+    .life-thumb-btn:hover .life-thumb-frame {
+      opacity: 0.85;
+    }
+
+    .life-thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .life-right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .life-title-bar {
+      border-left: 4px solid var(--accent-red);
+      padding-left: 14px;
+    }
+
+    .life-detail-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      color: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .life-desc-bar {
+      font-size: 1.02rem;
+      line-height: 1.95;
+      color: var(--text-body);
+      text-align: justify;
+    }
+
+    .life-desc-bar p + p {
+      margin-top: 12px;
+    }
+
+    .life-back-btn {
+      align-self: flex-start;
+      margin-top: 6px;
+      padding: 7px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--text-heading);
+      background-color: transparent;
+      border: 1px solid var(--border-gray);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .life-back-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    /* 結語層：左圖右文，無文字框、簡潔風格，滾動切換三層內容 */
+    .epilogue-section {
+      min-height: 100vh;
+      background-color: #FFFFFF;
+      padding: 92px 32px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .epilogue-layout {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .epilogue-image-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px;
+    }
+
+    .epilogue-cover-img {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: saturate(1.22) contrast(1.05);
+    }
+
+    .epilogue-source-box {
+      display: inline-block;
+      border: 1px solid #D8D8D6;
+      color: #6B6962;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background-color: transparent;
+    }
+
+    .epilogue-text-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .epilogue-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.24em;
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .epilogue-heading {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--text-heading);
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+
+    .epilogue-scroll-stage {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      cursor: ns-resize;
+      user-select: none;
+    }
+
+    .epilogue-layer-item {
+      display: none;
+      font-size: clamp(1.1rem, 1.8vw, 1.32rem);
+      line-height: 2;
+      letter-spacing: 0.08em;
+      color: var(--text-body);
+      animation: epilogueFade 0.45s ease forwards;
+    }
+
+    .epilogue-layer-item.is-active {
+      display: block;
+    }
+
+    @keyframes epilogueFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .epilogue-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 8px;
+      font-size: 0.85rem;
+      color: #6B6962;
+    }
+
+    .epilogue-nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--text-heading);
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.2s ease;
+    }
+
+    .epilogue-nav-btn:hover {
+      color: var(--accent-red);
+    }
+
+    .epilogue-dots {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .epilogue-dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--border-gray);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .epilogue-dot-btn.is-active {
+      background-color: var(--accent-red);
+      transform: scale(1.25);
+    }
+
+    /* 第四層下方：Reference 摺疊區塊 */
+    .reference-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      margin: 44px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    .reference-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-heading);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .reference-toggle-btn:hover {
+      border-color: var(--accent-jade);
+      color: var(--accent-red);
+      background-color: var(--bg-immersive);
+    }
+
+    .reference-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 18px 22px;
+      border-radius: 8px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--accent-jade);
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--text-body);
+    }
+
+    .reference-panel.is-open {
+      display: block;
+      animation: panelReveal 0.3s ease forwards;
+    }
+
+    .reference-heading {
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .reference-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      word-break: break-word;
+    }
+
+    .reference-list a {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Popup */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 28, 26, 0.5);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .popup-overlay.open {
+      display: flex;
+    }
+
+    .popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background-color: var(--bg-primary);
+      border-top: 4px solid var(--accent-jade);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .popup-title {
+      font-size: 1.4rem;
+      color: var(--text-heading);
+      margin: 8px 0 12px;
+    }
+
+    .info-block {
+      margin-bottom: 12px;
+    }
+
+    .info-label {
+      font-weight: 700;
+      color: var(--text-heading);
+      border-left: 3px solid var(--accent-red);
+      padding-left: 8px;
+      margin-bottom: 4px;
+    }
+
+    .feature-list {
+      padding-left: 22px;
+    }
+
+    .feature-list li {
+      margin-bottom: 5px;
+    }
+
+    .value-highlight {
+      background-color: var(--bg-immersive);
+      border-left: 3px solid var(--accent-gold);
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .popup-more-wrap {
+      margin-top: 18px;
+      text-align: right;
+    }
+
+    .popup-more-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--bg-primary);
+      background-color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .popup-more-btn:hover {
+      background-color: var(--text-heading);
+      border-color: var(--text-heading);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .sidecar-layout,
+      .epilogue-layout,
+      .life-focus-view,
+      .jade-display-grid,
+      .trade-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .jade-video-wrap {
+        max-width: 280px;
+      }
+
+      .quad-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quad-card,
+      .quad-card:nth-child(-n+2) {
+        grid-column: span 1;
+      }
+
+      .scrolly-media,
+      .carving-media-sticky {
+        position: static;
+        order: -1;
+      }
+
+      .swipe-container {
+        aspect-ratio: 4 / 3;
+      }
+
+      .hotspot-canvas {
+        aspect-ratio: 4 / 3;
+      }
+
+      .hotspot-pill {
+        font-size: 0.72rem;
+        padding: 3px 7px;
+      }
+
+      .hero-title {
+        white-space: normal;
+        letter-spacing: 0.1em;
+      }
+
+      .side-nav {
+        display: none;
+      }
+    }
+
+    /* ===== 賭石判斷互動：哪塊原石價格最高 ===== */
+    .gamble-game{
+      --g-jade:#1D7A5E;
+      --g-jade-dark:#0F5040;
+      --g-jade-soft:#E4EFE8;
+      --g-ink:#2C2C2A;
+      --g-muted:#6B6A64;
+      --g-line:#D8D4C8;
+      --g-bg:#F8F6F1;
+      --g-panel:#EFEDE6;
+      --g-gold:#B08D3F;
+      --g-red:#9E2B25;
+      max-width:1080px;
+      margin:56px auto 64px;
+      padding:0 20px;
+      font-family:inherit;
+    }
+    .gamble-head{max-width:760px;margin:0 auto 26px;text-align:center;}
+    .gamble-kicker{
+      display:inline-block;font-size:.72rem;letter-spacing:.26em;
+      color:var(--g-jade);border:1px solid var(--g-jade);
+      padding:2px 10px;border-radius:2px;margin-bottom:12px;
+    }
+    .gamble-title{
+      font-size:1.5rem;color:var(--g-jade-dark);
+      letter-spacing:.03em;margin-bottom:10px;font-weight:700;
+    }
+    .gamble-intro{font-size:.95rem;color:var(--g-ink);line-height:1.9;}
+
+    .gamble-question{
+      font-size:.92rem;color:var(--g-ink);
+      margin:0 auto 22px;
+      text-align:center;
+      max-width:820px;
+    }
+    .gamble-question strong{color:var(--g-jade-dark);}
+
+    .gamble-options{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      margin:0 auto 22px;
+      max-width:900px;
+    }
+    .gamble-option-card{
+      position:relative;
+      background:var(--g-panel);
+      border:1px solid var(--g-line);
+      border-radius:5px;
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .gamble-option-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 8px 22px rgba(15,80,64,.12);
+      border-color:var(--g-jade);
+    }
+    .gamble-option-card:focus-within{
+      outline:2px solid var(--g-jade);outline-offset:3px;
+    }
+    .gamble-option-card input{
+      position:absolute;opacity:0;width:1px;height:1px;
+    }
+    .gamble-option-card .card-img-wrap{
+      width:100%;aspect-ratio:16/9;
+      overflow:hidden;background:#EAE7DE;
+    }
+    .gamble-option-card .card-img-wrap img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .35s ease;
+    }
+    .gamble-option-card:hover .card-img-wrap img{transform:scale(1.04);}
+    .gamble-option-card .card-body{
+      padding:14px 16px;
+    }
+    .gamble-option-card .card-label{
+      display:inline-block;font-size:.72rem;letter-spacing:.18em;
+      color:var(--g-jade);border:1px solid var(--g-jade);
+      padding:2px 10px;border-radius:2px;margin-bottom:8px;
+    }
+    .gamble-option-card .card-name{
+      font-size:1.05rem;font-weight:700;color:var(--g-jade-dark);
+      margin-bottom:4px;
+    }
+    .gamble-option-card .card-hint{
+      font-size:.82rem;color:var(--g-muted);line-height:1.6;
+    }
+    .gamble-option-card .check-circle{
+      position:absolute;top:12px;right:12px;
+      width:28px;height:28px;border-radius:50%;
+      background:rgba(248,246,241,.92);
+      border:1.5px solid var(--g-line);
+      display:flex;align-items:center;justify-content:center;
+      color:transparent;font-size:.85rem;transition:.2s ease;
+    }
+    .gamble-option-card input:checked + .card-frame .check-circle,
+    .gamble-option-card.is-selected .check-circle{
+      background:var(--g-jade);border-color:var(--g-jade);color:#fff;
+    }
+    .gamble-option-card.is-selected{
+      border-color:var(--g-jade);
+      box-shadow:0 6px 18px rgba(15,80,64,.12);
+    }
+
+    .gamble-submit{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      background:var(--g-jade);color:#fff;
+      border:0;border-radius:3px;
+      font-family:inherit;font-size:.95rem;letter-spacing:.08em;
+      padding:12px 32px;cursor:pointer;
+      transition:background .2s ease;
+      margin:0 auto;
+    }
+    .gamble-submit:hover{background:var(--g-jade-dark);}
+    .gamble-submit:disabled{
+      background:#AEB5AC;cursor:not-allowed;
+    }
+
+    .gamble-result{
+      display:none;
+      animation:gambleFade .5s ease forwards;
+      background:var(--g-panel);
+      border:1px solid var(--g-line);
+      border-radius:5px;
+      padding:24px;
+      margin-top:18px;
+    }
+    .gamble-result.is-show{display:block;}
+    @keyframes gambleFade{
+      from{opacity:0;transform:translateY(10px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .result-badge{
+      display:inline-block;font-size:.72rem;letter-spacing:.16em;
+      padding:3px 11px;border-radius:2px;margin-bottom:12px;
+    }
+    .result-badge.hit{background:var(--g-jade);color:#fff;}
+    .result-badge.near{background:var(--g-gold);color:#fff;}
+    .result-badge.miss{background:var(--g-red);color:#fff;}
+    .result-title{
+      font-size:1.22rem;color:var(--g-jade-dark);
+      font-weight:700;margin-bottom:10px;
+    }
+    .result-text{
+      font-size:.94rem;line-height:1.9;color:var(--g-ink);
+      margin-bottom:16px;
+    }
+    .result-insight{
+      background:var(--g-bg);
+      border-left:3px solid var(--g-jade);
+      padding:14px 16px;border-radius:0 4px 4px 0;
+      margin-bottom:18px;
+    }
+    .insight-label{
+      display:block;font-size:.72rem;letter-spacing:.18em;
+      color:var(--g-jade);margin-bottom:6px;
+    }
+    .result-insight p{font-size:.88rem;line-height:1.85;color:var(--g-ink);}
+    .result-actions{
+      display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    }
+    .result-again{
+      background:transparent;border:1px solid var(--g-jade);
+      color:var(--g-jade);font-family:inherit;
+      font-size:.85rem;padding:8px 18px;border-radius:3px;
+      cursor:pointer;transition:background .2s ease,color .2s ease;
+    }
+    .result-again:hover{background:var(--g-jade);color:#fff;}
+    .result-next{
+      font-size:.8rem;color:var(--g-muted);letter-spacing:.06em;
+    }
+    .gamble-footnote{
+      margin-top:18px;padding-top:12px;
+      border-top:1px solid var(--g-line);
+      font-size:.74rem;color:var(--g-muted);line-height:1.8;
+    }
+    @media (max-width:760px){
+      .gamble-options{grid-template-columns:1fr;}
+    }
+
+    /* 尊重使用者的減少動態偏好：關閉所有 keyframes 與 transitions */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部章節條（保留各章節隨時跳轉） -->
+  <header class="top-chapter-bar" aria-label="頂部章節導航列">
+    <nav class="top-chapter-list">
+      <a href="#cover" class="top-chapter-link is-active" data-ch-target="cover"><span class="ch-num">00</span><span>首頁</span></a>
+      <a href="#white-intro" class="top-chapter-link" data-ch-target="white-intro"><span class="ch-num">01</span><span>前言</span></a>
+      <a href="#origin-map" class="top-chapter-link" data-ch-target="origin-map"><span class="ch-num">02</span><span>出產地</span></a>
+      <a href="#cutting-stage" class="top-chapter-link" data-ch-target="cutting-stage"><span class="ch-num">03</span><span>切割</span></a>
+      <a href="#sketch-stage" class="top-chapter-link" data-ch-target="sketch-stage"><span class="ch-num">04</span><span>畫稿</span></a>
+      <a href="#carving-stage" class="top-chapter-link" data-ch-target="carving-stage"><span class="ch-num">05</span><span>雕刻</span></a>
+      <a href="#polishing-stage" class="top-chapter-link" data-ch-target="polishing-stage"><span class="ch-num">06</span><span>拋光</span></a>
+      <a href="#trade-stage" class="top-chapter-link" data-ch-target="trade-stage"><span class="ch-num">07</span><span>銷售與流通</span></a>
+      <a href="#life-meaning-stage" class="top-chapter-link" data-ch-target="life-meaning-stage"><span class="ch-num">08</span><span>生命意義</span></a>
+      <a href="#epilogue-stage" class="top-chapter-link" data-ch-target="epilogue-stage"><span class="ch-num">09</span><span>結語</span></a>
+    </nav>
+  </header>
+
+  <!-- 畫面大小的宣紙從中間裂開 -->
+  <div class="rice-paper-split-overlay" aria-hidden="true">
+    <div class="rice-paper-half left-sheet">
+      <svg class="tear-edge-svg" viewBox="0 0 34 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0 L22 0 L15 48 L27 95 L13 148 L25 204 L12 258 L28 315 L14 372 L24 430 L11 492 L26 552 L13 614 L27 676 L12 738 L25 802 L14 868 L26 934 L16 1000 L0 1000 Z" fill="#F6F2E7"/>
+        <path d="M22 0 L15 48 L27 95 L13 148 L25 204 L12 258 L28 315 L14 372 L24 430 L11 492 L26 552 L13 614 L27 676 L12 738 L25 802 L14 868 L26 934 L16 1000" stroke="#C8BEA6" stroke-width="1.4" fill="none"/>
+      </svg>
+    </div>
+    <div class="rice-paper-half right-sheet">
+      <svg class="tear-edge-svg" viewBox="0 0 34 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M34 0 L12 0 L19 48 L7 95 L21 148 L9 204 L22 258 L6 315 L20 372 L10 430 L23 492 L8 552 L21 614 L7 676 L22 738 L9 802 L20 868 L8 934 L18 1000 L34 1000 Z" fill="#F6F2E7"/>
+        <path d="M12 0 L19 48 L7 95 L21 148 L9 204 L22 258 L6 315 L20 372 L10 430 L23 492 L8 552 L21 614 L7 676 L22 738 L9 802 L20 868 L8 934 L18 1000" stroke="#C8BEA6" stroke-width="1.4" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 右側圓點進度條（保留各章節隨時跳轉） -->
+  <nav class="side-nav" aria-label="章節圓點導航">
+    <a href="#cover" class="active"><span class="nav-label">首頁</span><span class="dot"></span></a>
+    <a href="#white-intro"><span class="nav-label">前言</span><span class="dot"></span></a>
+    <a href="#origin-map"><span class="nav-label">出產地</span><span class="dot"></span></a>
+    <a href="#cutting-stage"><span class="nav-label">切割</span><span class="dot"></span></a>
+    <a href="#sketch-stage"><span class="nav-label">畫稿</span><span class="dot"></span></a>
+    <a href="#carving-stage"><span class="nav-label">雕刻</span><span class="dot"></span></a>
+    <a href="#polishing-stage"><span class="nav-label">拋光</span><span class="dot"></span></a>
+    <a href="#trade-stage"><span class="nav-label">銷售與流通</span><span class="dot"></span></a>
+    <a href="#life-meaning-stage"><span class="nav-label">生命意義</span><span class="dot"></span></a>
+    <a href="#epilogue-stage"><span class="nav-label">結語</span><span class="dot"></span></a>
+  </nav>
+
+  <!-- ==================== 第一層：封頁、前言 ==================== -->
+  <div id="tier-1" class="tier-block" data-tier="1">
+    <!-- 封頁：誇張江南雲煙導入首頁 -->
+    <div id="cover" class="hero-section">
+      <div class="mist-curtain left" aria-hidden="true"></div>
+      <div class="mist-curtain right" aria-hidden="true"></div>
+
+      <div class="jade-halo hero-item" id="item-halo" aria-hidden="true"></div>
+      <div class="hero-bg-image hero-item" id="item-jade"></div>
+
+      <div class="smoke-layer hero-item" id="item-smoke" aria-hidden="true">
+        <div class="smoke-band s1"></div>
+        <div class="smoke-band s2"></div>
+        <div class="smoke-band s3"></div>
+        <div class="smoke-band s4"></div>
+        <div class="smoke-band s5"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-seal hero-item" id="item-seal">玉韻流轉</span>
+        <p class="hero-subtitle hero-item" id="item-sub">從礦脈到流轉的當代敘事</p>
+        <h1 class="hero-title hero-item" id="item-title">現代玉器生命史</h1>
+
+        <div class="hero-ornament hero-item" id="item-ornament" aria-hidden="true">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+
+        <button type="button" class="enter-btn hero-item" id="enter-btn">開始探索</button>
+
+        <nav class="stage-entry-menu hero-item" aria-label="四階段快速入口">
+          <a href="#origin-map" class="stage-entry-link">
+            <span class="stage-entry-label">原石與產地</span>
+          </a>
+          <a href="#cutting-stage" class="stage-entry-link">
+            <span class="stage-entry-label">製作工序</span>
+          </a>
+          <a href="#trade-stage" class="stage-entry-link">
+            <span class="stage-entry-label">銷售與流通</span>
+          </a>
+          <a href="#life-meaning-stage" class="stage-entry-link">
+            <span class="stage-entry-label">當代生命意義</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="scroll-hint hero-item" id="item-hint">↓ 向下捲動 ↓</div>
+    </div>
+
+    <!-- 前言：純白中逐段點擊浮現 -->
+    <section id="white-intro" class="white-stage-section">
+      <div class="stage-box">
+        <div class="stage-kicker-wrap">
+          <span class="chapter-kicker">01 / 前言</span>
+        </div>
+        <div class="stage-text active" id="stage-1">
+          <p class="stage-question">玉對你來說是甚麼？</p>
+        </div>
+        <div class="stage-text" id="stage-2">
+          <p class="stage-quote">《禮記．學記》曰︰「玉不琢，不成器」。</p>
+          <p class="stage-body">
+            古玉的歷史最早可追溯到距今七千至八千年前的新石器時代，它見證了數千年的人類歷史。在古代，玉既是祭祀禮器與權力象徵，更有「玉之五德」「仁、義、智、勇、潔」，比作君子修身養性的美德。
+          </p>
+          <p class="stage-body">
+            從古至今，一塊原石要成為被人佩戴、收藏、贈送的「玉器」，必須經歷一系列精密而耗時的工序。現代社會中，翡翠製作的工序大致可分為切割、畫樣、雕刻與拋光。一塊翡翠從礦石到玉飾，是誰參與了它的生命？而又是誰決定它的價值？
+          </p>
+          <p class="stage-body">
+            本網頁將以香港玉器為背景，紀錄現代玉器製作過程，透過參考文獻、訪問工匠及用家，探討工匠如何一步步賦予玉器新的生命，並塑造我們今天對一塊「玉」的理解。
+          </p>
+        </div>
+      </div>
+      <div class="stage-tip" id="stage-tip">點擊繼續</div>
+    </section>
+  </div>
+
+  <!-- ==================== 第二層：出產地至銷售與流通 ==================== -->
+  <div id="tier-2" class="tier-block" data-tier="2">
+    <!-- 出產地：地圖層 ＋ 緬甸石礦介紹（同一層） -->
+    <main id="origin-map" class="map-section">
+      <div class="section-header">
+        <span class="chapter-kicker">02 / 全球礦脈分佈</span>
+        <h2 class="section-title">現代主要玉石產地</h2>
+        <p>點擊地圖上的標記，查看各產地簡介。</p>
+      </div>
+
+      <div class="map-container">
+        <img src="1. World Map.jpg" alt="現代主要玉石產地世界地圖" class="map-image" />
+
+        <button type="button" class="map-marker" style="top: 43.5%; left: 71.8%;" data-location="myanmar">
+          <span class="marker-pin"></span>
+          <span class="marker-name">緬甸</span>
+        </button>
+
+        <button type="button" class="map-marker" style="top: 43.8%; left: 22.8%;" data-location="guatemala">
+          <span class="marker-pin"></span>
+          <span class="marker-name">危地馬拉</span>
+        </button>
+
+        <button type="button" class="map-marker" style="top: 31.6%; left: 83.2%;" data-location="japan">
+          <span class="marker-pin"></span>
+          <span class="marker-name">日本</span>
+        </button>
+
+        <button type="button" class="map-marker" style="top: 17.5%; left: 73.5%;" data-location="russia">
+          <span class="marker-pin"></span>
+          <span class="marker-name">俄羅斯</span>
+        </button>
+      </div>
+
+      <!-- 同一層下方：緬甸石礦紀實（共 7 張） -->
+      <div class="mine-scrolly-wrapper" id="myanmar-mines">
+        <div class="section-header">
+          <span class="chapter-kicker">緬甸礦區紀實</span>
+          <h2 class="section-title">緬甸翡翠石礦</h2>
+        </div>
+
+        <div class="mine-scrolly-media" aria-label="緬甸石礦照片展示">
+          <div class="mine-media-panel is-active" id="mine-photo-0">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="1. Hpakant_mine.webp" alt="帕敢場口翡翠礦區" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>帕敢（Hpakant）場口翡翠礦區（圖片來源︰Foreign Policy）</span>
+                <span class="media-tag">01 / 07</span>
+              </div>
+              <p class="mine-photo-description">緬甸北部克欽邦的帕敢（Hpakant）場口是緬甸翡翠礦區最集中的地區之一。</p>
+            </div>
+          </div>
+
+          <div class="mine-media-panel" id="mine-photo-1">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="1. jade mine_bbc.webp" alt="緬甸翡翠石礦 02" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>緬甸翡翠石礦（圖片來源︰BBC）</span>
+                <span class="media-tag">02 / 07</span>
+              </div>
+              <p class="mine-photo-description">一群礦工正在翡翠礦內尋找翡翠原石。</p>
+            </div>
+          </div>
+
+          <div class="mine-media-panel" id="mine-photo-2">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="1. soldier in jade mine_bbc.webp" alt="緬甸翡翠石礦 03" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>緬甸翡翠石礦（圖片來源︰BBC）</span>
+                <span class="media-tag">03 / 07</span>
+              </div>
+              <p class="mine-photo-description">緬甸政局混亂，而玉石貿易背後涉及巨大的利益，故石礦可能有軍方持槍駐守。</p>
+            </div>
+          </div>
+
+          <div class="mine-media-panel" id="mine-photo-3">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="1. jade mine_night excaution.jpg" alt="緬甸翡翠石礦 04" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>緬甸翡翠石礦（圖片來源︰Dialogue Earth）</span>
+                <span class="media-tag">04 / 07</span>
+              </div>
+              <p class="mine-photo-description">一群礦工和巨大的機器日以繼夜地運作，仍在努力尋找原石。</p>
+            </div>
+          </div>
+
+          <div class="mine-media-panel" id="mine-photo-4">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="1. jade mine_children_bbc.webp" alt="緬甸翡翠石礦 05" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>緬甸翡翠石礦（圖片來源︰BBC）</span>
+                <span class="media-tag">05 / 07</span>
+              </div>
+              <p class="mine-photo-description">生活在貧窮的緬甸，即使是小童，都有可能參與開採，賺取微薄的收入以維持生計。</p>
+            </div>
+          </div>
+
+          <div class="mine-media-panel" id="mine-photo-5">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="1. jade mine_landslide.jpg" alt="緬甸翡翠石礦 06" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>緬甸翡翠石礦（圖片來源︰BBC）</span>
+                <span class="media-tag">06 / 07</span>
+              </div>
+              <p class="mine-photo-description">開採通常在旱季進行，因為雨季礦山可能會發生塌方，導致人命傷亡。</p>
+            </div>
+          </div>
+
+          <div class="mine-media-panel" id="mine-photo-6">
+            <div class="mine-landscape-frame" title="點擊切換至下一張照片">
+              <img src="2. raw stone_Dialogue Earth.jpg" alt="緬甸翡翠石礦 07" />
+            </div>
+            <div class="mine-media-footer">
+              <div class="mine-source-row">
+                <span>緬甸翡翠石礦（圖片來源︰Dialogue Earth）</span>
+                <span class="media-tag">07 / 07</span>
+              </div>
+              <p class="mine-photo-description">礦工採到了一塊巨大的原石，正合力運往山下。</p>
+            </div>
+          </div>
+
+          <div class="mine-scroll-triggers" aria-hidden="true">
+            <div class="mine-step-trigger is-active" data-mine-index="0"></div>
+            <div class="mine-step-trigger" data-mine-index="1"></div>
+            <div class="mine-step-trigger" data-mine-index="2"></div>
+            <div class="mine-step-trigger" data-mine-index="3"></div>
+            <div class="mine-step-trigger" data-mine-index="4"></div>
+            <div class="mine-step-trigger" data-mine-index="5"></div>
+            <div class="mine-step-trigger" data-mine-index="6"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 切割層：Scrollama Sidecar -->
+    <section id="cutting-stage" class="cutting-section">
+      <div class="cutting-inner">
+        <div class="section-header">
+          <span class="chapter-kicker">03 / 製作工序</span>
+          <h2 class="section-title">切割 — 一刀定生死</h2>
+        </div>
+
+        <div class="cutting-lead-desc">
+          <div class="sketch-artist-highlight">受訪工匠說︰「比起受傷，我更害怕的是下刀切石時角度歪掉。」</div>
+          <p>
+            香港的玉石通常於中國三個主要的玉器加工基地 — 四會、揭陽及平洲加工，而緬甸的原石會運往該些加工地。原石經過初步挑選後，首先要進行切割，是將翡翠從「原石」到「料」的第一步轉化。
+          </p>
+          <p>
+            緬甸的翡翠原石通常帶有用在地質作用中經由風化形成的風化殼。由於無法直接透過皮殼觀察到翡翠內部，工匠會按經驗，根據皮殼、石料的紋理與預計成品形狀，用鋸片將原石剖開。這個過程看似輕鬆，實則需要極高判斷力：切錯位置，可能令整塊料的價值大減；切得恰當，則能最大程度保留「種水」與顏色。
+          </p>
+          <p>
+            常有玉器商人根據皮殼買入一整塊原石，即完全未經剖開的原石，或買入只簡單切開成三兩塊的原石，以進行「賭石」；若剖開後是高品質玉石，可以一夕致富，若開出普通料石則為賭輸，嚴重的話可能連本金也難以取回。
+          </p>
+        </div>
+
+        <!-- 互動：哪塊原石價格最高 -->
+        <div class="gamble-game" id="gamble-game">
+          <div class="gamble-head">
+            <span class="gamble-kicker">猜一猜 · 賭石判斷</span>
+            <h3 class="gamble-title">哪批原石價格更高？</h3>
+            <p class="gamble-intro">
+              翡翠交易中，「賭石」不只是猜裡面有沒有玉，更是比較兩批原料之間的色、種、水、裂與可出貨率。
+          </p>
+          <p>
+              下面兩批都是只進行簡單切開的原石，憑肉眼所見，你覺得哪一批的市場價格更高？
+            </p>
+          </div>
+
+          <div class="gamble-body">
+            <p class="gamble-question"><strong>你的判斷：點選一張圖片，再按「揭曉答案」。</strong></p>
+
+            <div class="gamble-options" role="radiogroup" aria-label="選擇價格更高的原石">
+              <label class="gamble-option-card" for="gamble-a" tabindex="0">
+                <input type="radio" name="gamble-choice" id="gamble-a" value="a" />
+                <span class="card-frame" aria-hidden="true">
+                  <span class="check-circle">✓</span>
+                  <span class="card-img-wrap"><img src="2. 原石1.JPG" alt="原石選項 A：色濃均勻的原石" /></span>
+                  <span class="card-body">
+                    <span class="card-label">選項 A</span>
+                    <span class="card-name">色濃而均勻</span>
+                    <span class="card-hint">整體翠色濃郁，顏色分佈相對平均，可見明顯裂紋。</span>
+                  </span>
+                </span>
+              </label>
+
+              <label class="gamble-option-card" for="gamble-b" tabindex="0">
+                <input type="radio" name="gamble-choice" id="gamble-b" value="b" />
+                <span class="card-frame" aria-hidden="true">
+                  <span class="check-circle">✓</span>
+                  <span class="card-img-wrap"><img src="2. jade_3.jpg" alt="原石選項 B：帶陽綠的原石" /></span>
+                  <span class="card-body">
+                    <span class="card-label">選項 B</span>
+                    <span class="card-name">局部帶陽綠</span>
+                    <span class="card-hint">局部有鮮艷陽綠，但底色偏白且裂紋明顯。</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <button type="button" class="gamble-submit" id="gamble-submit" disabled>揭曉答案</button>
+
+            <div class="gamble-result" id="gamble-result" aria-live="polite">
+              <div class="result-badge" id="result-badge"></div>
+              <h4 class="result-title" id="result-title"></h4>
+              <p class="result-text" id="result-text"></p>
+              <div class="result-insight">
+                <span class="insight-label">工匠怎麼看？</span>
+                <p id="result-insight"></p>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="result-again" id="gamble-again">↺ 再猜一次</button>
+                <span class="result-next">繼續往下，看這一刀怎麼下 ↓</span>
+              </div>
+            </div>
+
+            <div class="gamble-footnote">
+              * 本互動僅供參考，並非真實交易估價。翡翠定價受尺寸、瑕疵、市場行情與買家偏好等多重因素影響。
+            </div>
+          </div>
+        </div>
+
+        <div class="sidecar-layout">
+          <div class="scrolly-steps">
+            <article class="scrolly-step is-active" data-media="media-cut-2">
+              <div class="step-counter">01 / 07</div>
+              <p class="step-text">
+                緬甸的翡翠原石可能極其巨大，故需要大型的機器作剖開。將石頭固定在機器內部後，鋸片以高速運轉，於不損害石頭本身的情況下將石頭切開。
+              </p>
+            </article>
+
+            <article class="scrolly-step" data-media="media-cut-3">
+              <div class="step-counter">02 / 07</div>
+              <p class="step-text">
+                透過觀察皮殼特徵與裂紋走向，工匠可推斷原石內部，及研究如何下刀切開。考察當日，筆者曾近距離觀察及撫摸原石，皮殼手感非常粗糙。
+              </p>
+            </article>
+
+            <article class="scrolly-step" data-media="media-cut-4">
+              <div class="step-counter">03 / 07</div>
+              <p class="step-text">
+                玉器市場上，買家亦可買入已部分切開的玉石，能比盲猜皮殼可更早掌握部分內部結構，對買家而言風險較小。
+              </p>
+            </article>
+
+            <article class="scrolly-step" data-media="media-cut-5">
+              <div class="step-counter">04 / 07</div>
+              <p class="step-text">
+                工匠可以穿透力較強的玉石專用手電筒看玉石的內部結構及透光表現，研究後續如何下刀切開，才可充分利用其最精美的位置，獲得最大利潤。
+              </p>
+            </article>
+
+            <article class="scrolly-step" data-media="media-cut-6">
+              <div class="step-counter">05 / 07</div>
+              <p class="step-text">
+                工匠可使用小型切割機進行精準分切，將大塊原石進一步切開為適合製作掛件、手鐲或擺件的石塊。
+              </p>
+            </article>
+
+            <article class="scrolly-step" data-media="media-cut-7">
+              <div class="step-counter">06 / 07</div>
+              <p class="step-text">
+                透過切片觀察內部紋理、棉絮、裂綹及色根走向，決定最終取料位置。
+              </p>
+            </article>
+
+            <article class="scrolly-step" data-media="media-video">
+              <div class="step-counter">07 / 07</div>
+              <p class="step-text">
+                右側可查看剖開原石的完整過程影片。
+              </p>
+            </article>
+          </div>
+
+          <aside class="scrolly-media" aria-label="切割過程媒體展示">
+            <div class="media-panel is-active" id="media-cut-2">
+              <div class="single-specimen-frame">
+                <img src="2. large machine.jpg" alt="切割過程 01 - 大型切割機器" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰美國寶石研究所Gemological Institute Of America (GIA) </span>
+                <span class="media-tag">01 / 07</span>
+              </div>
+            </div>
+
+            <div class="media-panel" id="media-cut-3">
+              <div class="single-specimen-frame">
+                <img src="2. 原石皮殼.JPG" alt="切割過程 02 - 原石皮殼" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰筆者攝</span>
+                <span class="media-tag">02 / 07</span>
+              </div>
+            </div>
+
+            <div class="media-panel" id="media-cut-4">
+              <div class="single-specimen-frame">
+                <img src="2. 原石1.JPG" alt="切割過程 03 - 原石 1" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰受訪者提供</span>
+                <span class="media-tag">03 / 07</span>
+              </div>
+            </div>
+
+            <div class="media-panel" id="media-cut-5">
+              <div class="single-specimen-frame">
+                <img src="2. determining quality of jade_bbc.webp" alt="切割過程 04 - 判斷翡翠品質" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰BBC</span>
+                <span class="media-tag">04 / 07</span>
+              </div>
+            </div>
+
+            <div class="media-panel" id="media-cut-6">
+              <div class="single-specimen-frame">
+                <img src="2. small machine.jpeg" alt="切割過程 05 - 小型切割機" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰筆者攝</span>
+                <span class="media-tag">05 / 07</span>
+              </div>
+            </div>
+
+            <div class="media-panel" id="media-cut-7">
+              <div class="single-specimen-frame">
+                <img src="2. jade slide.jpeg" alt="切割過程 06 - 玉石切片" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰受訪者提供</span>
+                <span class="media-tag">06 / 07</span>
+              </div>
+            </div>
+
+            <div class="media-panel" id="media-video">
+              <div class="video-box">
+                <div class="video-ratio">
+                  <iframe
+                    src="https://www.youtube.com/embed/fUn81aWAkxM?rel=0"
+                    title="原石切割全過程"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <div class="video-title-row">
+                  <span>原石切割全過程</span>
+                  <a href="https://www.youtube.com/watch?v=fUn81aWAkxM" target="_blank" rel="noopener noreferrer" style="color:#9E2B25;font-size:0.84rem;">前往 YouTube 觀看 ↗</a>
+                </div>
+                <div class="media-footer">
+                  <span class="photo-source-label">資料來源︰YouTube 巨礦翡翠原石阿易</span>
+                  <span class="media-tag">07 / 07 影片</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畫稿層：從料至器 + 日光檢視影片 + Swipe 前後對比器 -->
+    <section id="sketch-stage" class="sketch-section">
+      <div class="sketch-inner">
+        <div class="section-header">
+          <span class="chapter-kicker">04 / 構圖定型</span>
+          <h2 class="section-title">畫稿 — 從料至器</h2>
+        </div>
+
+        <div class="sketch-intro-card">
+          <div class="sketch-artist-highlight">受訪工匠說︰「每位畫稿的工匠，都是一名優秀的藝術家。」</div>
+          <p class="sketch-intro-body">
+            畫稿是工匠根據玉料的形狀、色澤、瑕疵來決定題材的階段。設計並非空穴來風地憑空想像，而是建基於玉料的特性上。「揚長避短」，為突出玉石最大的特點，而盡力避開所有的瑕疵，充分利用其最精美的位置。經反覆推敲草圖及確定比例後，工匠以毛筆（現時亦有用油性筆）把畫樣線條描繪在玉料上。
+          </p>
+        </div>
+
+        <div class="jade-display-card" aria-label="日光下檢視玉石結構影片">
+          <div class="jade-display-grid">
+            <div class="jade-video-wrap">
+              <video id="jade-display-video" src="3. jade display.mp4" controls playsinline preload="metadata"></video>
+            </div>
+
+            <div class="jade-display-side">
+              <p class="jade-daylight-text">工匠正在日光下檢視玉石結構。</p>
+              <p class="jade-daylight-text jade-crack-detail">
+                工匠發現石頭上有很多明顯的裂紋，因此在設計時必須仔細考量，小心避開瑕疵，才能雕琢最完美的玉件。
+              </p>
+
+              <div class="jade-action-row">
+                <button type="button" class="jade-replay-btn" id="jade-replay-btn">↺ 重新播放</button>
+              </div>
+
+              <span class="photo-source-label jade-source-label">圖片來源︰受訪者提供</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-switcher" role="tablist" aria-label="畫稿與成品對比組別">
+          <button type="button" class="pair-tab-btn active" data-pair="0">第 1 組對比</button>
+          <button type="button" class="pair-tab-btn" data-pair="1">第 2 組對比</button>
+          <button type="button" class="pair-tab-btn" data-pair="2">第 3 組對比</button>
+        </div>
+
+        <div class="swipe-stage-card">
+          <div class="swipe-labels-bar">
+            <span class="label-left">◀ 左側：畫稿</span>
+            <span class="label-right">右側：成品 ▶</span>
+          </div>
+
+          <div class="swipe-container" id="swipe-container" style="--split: 50%;">
+            <div class="swipe-layer-right" id="swipe-right-layer"></div>
+            <div class="swipe-layer-left" id="swipe-left-layer"></div>
+
+            <div class="swipe-divider" aria-hidden="true"></div>
+            <div class="swipe-handle" id="swipe-handle" aria-hidden="true">↔</div>
+
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              class="swipe-range-input"
+              id="swipe-range"
+              aria-label="調整畫稿與成品對比分隔線比例"
+            />
+          </div>
+
+          <div class="swipe-caption-box">
+            <span id="swipe-pair-desc">圖片來源︰受訪者提供</span>
+            <span class="swipe-hint">左右拖拽分隔線或把手比較</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四層：雕刻 — 從璞到器 -->
+    <section id="carving-stage" class="carving-section">
+      <div class="carving-inner">
+        <div class="section-header">
+          <span class="chapter-kicker">05 / 匠心雕琢</span>
+          <h2 class="section-title">雕刻 — 從璞到器</h2>
+        </div>
+
+        <div class="carving-lead-box">
+          <div class="sketch-artist-highlight">受訪工匠說︰「如果說畫稿的工匠是藝術家，那麼雕刻的工匠便是傑出的雕塑家。」</div>
+          <p>
+            雕刻是整個過程中最耗時、也最能體現工匠技藝的環節。現代玉雕已普遍使用電動工具，但仍需大量人手控制力度與角度。出坯定形、精雕出細節、細修打磨平滑，每一步都需要反覆思量而修改。
+          </p>
+          <p>
+            一件普通的掛件，可能需要數天；一件精細的作品，往往耗時更長。雕刻過程中，工匠不斷「與玉對話」— 哪裡再補一刀、哪裡雕深一點、哪裡必須留白、如何讓光線在成品中產生層次。
+          </p>
+          <p>
+            這種長時間的技術投入，正是工匠把時間與經驗凝固在石頭上的結果。
+          </p>
+        </div>
+
+        <div class="sidecar-layout">
+          <div class="scrolly-steps">
+            <article class="scrolly-step carving-step is-active" data-carving-media="carving-media-1">
+              <span class="carving-stage-badge">子工序一｜出坯定形</span>
+              <div class="step-counter">01 / 05</div>
+              <h3 class="carving-step-title">去料定輪廓</h3>
+              <p class="step-text">
+                依循畫稿線條，使用較小型的切割機切除多餘邊角，確立玉器的整體比例、高低起伏與基本結構。此階段下刀果斷但需為後續調整留出空間。
+              </p>
+            </article>
+
+            <article class="scrolly-step carving-step" data-carving-media="carving-media-2">
+              <span class="carving-stage-badge">子工序一｜出坯定形</span>
+              <div class="step-counter">02 / 05</div>
+              <h3 class="carving-step-title">去料定輪廓</h3>
+              <p class="step-text">
+                如果是環狀的手鐲或戒指，則需使用專門的鑽床及圓盤鋸頭切割片，以使後續打出初坯。
+              </p>
+            </article>
+
+            <article class="scrolly-step carving-step" data-carving-media="carving-media-3">
+              <span class="carving-stage-badge">子工序二｜精雕出細節</span>
+              <div class="step-counter">03 / 05</div>
+              <h3 class="carving-step-title">仔細反覆檢視初坯</h3>
+              <p class="step-text">
+                工匠正仔細端詳一件打好初坯的觀音件，持續注水冷卻及保持濕潤，避免高溫導致玉料炸裂。每完成一個步驟便從多角度檢視比例是否和諧。
+              </p>
+            </article>
+
+            <article class="scrolly-step carving-step" data-carving-media="carving-media-4">
+              <span class="carving-stage-badge">子工序二｜精雕出細節</span>
+              <div class="step-counter">04 / 05</div>
+              <h3 class="carving-step-title">修整刀痕與轉折過渡</h3>
+              <p class="step-text">
+                使用細小的工具及磨頭，精雕階段每處的細節（如小刀痕與毛刺），使線條轉折流暢自然，磨平棱角，同時持續注水冷卻及保持濕潤。工匠需雙手穩定支撐，以指尖感受工具與玉石摩擦的細微震動。
+              </p>
+            </article>
+
+            <article class="scrolly-step carving-step" data-carving-media="carving-media-5">
+              <span class="carving-stage-badge">子工序三｜細修打磨平滑</span>
+              <div class="step-counter">05 / 05</div>
+              <h3 class="carving-step-title">預備拋光的均勻肌理</h3>
+              <p class="step-text">
+                工匠正在燈光下仔細檢視整體比例，檢查整件玉飾各處弧面與凹槽，確保沒有遺漏的粗糙點，為最後的拋光工序奠定溫潤光澤的基礎。
+              </p>
+            </article>
+          </div>
+
+          <aside class="carving-media-sticky" aria-label="雕刻子工序照片展示">
+            <div class="carving-media-panel is-active" id="carving-media-1">
+              <div class="single-specimen-frame">
+                <img src="4.1 small machine.jpeg" alt="出坯定形：小型雕刻機具與工作台" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰筆者攝</span>
+                <span class="media-tag">出坯 01 / 02</span>
+              </div>
+            </div>
+
+            <div class="carving-media-panel" id="carving-media-2">
+              <div class="single-specimen-frame">
+                <img src="4.1 machine 2_GIA.jpg" alt="出坯定形：GIA 展示以機具車出玉鐲外形的工序" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰美國寶石研究所 Gemological Institute of America (GIA)</span>
+                <span class="media-tag">出坯 02 / 02</span>
+              </div>
+            </div>
+
+            <div class="carving-media-panel" id="carving-media-3">
+              <div class="single-specimen-frame">
+                <video class="carving-stage-video" src="4.1 初坯.mp4" controls playsinline preload="metadata" poster="4.1 small machine.jpeg"></video>
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">影片來源︰受訪者提供</span>
+                <span class="media-tag">精雕 01 / 02</span>
+              </div>
+            </div>
+
+            <div class="carving-media-panel" id="carving-media-4">
+              <div class="single-specimen-frame">
+                <img src="4.1 detail GIA.jpg" alt="精雕細節：工匠以手持工具雕琢細節，並持續注水降溫" />
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">圖片來源︰美國寶石研究所 Gemological Institute of America (GIA)</span>
+                <span class="media-tag">精雕 02 / 02</span>
+              </div>
+            </div>
+
+            <div class="carving-media-panel" id="carving-media-5">
+              <div class="single-specimen-frame">
+                <video class="carving-stage-video" src="4.1 final output.mp4" controls playsinline preload="metadata" poster="4.1 detail GIA.jpg"></video>
+              </div>
+              <div class="media-footer">
+                <span class="photo-source-label">影片來源︰受訪者提供</span>
+                <span class="media-tag">細修 01 / 01</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 雕刻工序大圖 ＋ 圖片熱點（Hotspots） -->
+        <div class="hotspot-wrapper" id="carving-hotspots">
+          <div class="section-header">
+            <span class="chapter-kicker">互動工藝解析</span>
+            <h2 class="section-title">雕刻現場與工具熱點</h2>
+            <p>點擊大圖上的「雕刻機」熱點，開啟放大檢視器查看細節。</p>
+          </div>
+
+          <div class="hotspot-stage-card">
+            <div class="hotspot-canvas">
+              <img src="4. Machine_1.jpeg" alt="雕刻現場與機具全景圖" class="hotspot-main-img" />
+
+              <button type="button" class="hotspot-pin" style="top: 30%; left: 37%;" data-hotspot="machine">
+                <span class="hotspot-pulse">+</span>
+                <span class="hotspot-pill">雕刻機</span>
+              </button>
+            </div>
+
+            <div class="hotspot-footer-bar">
+              <span class="photo-source-label">圖片來源︰筆者攝</span>
+              <span class="swipe-hint">點擊左側綠色機器上的「+」熱點開啟放大檢視器</span>
+            </div>
+            <p class="hotspot-guide-text">左側綠色機器為雕刻機；左邊的管子為冷卻水喉；機器中間為雕刻機頭。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五層：拋光 — 影片 5. jade display -->
+    <section id="polishing-stage" class="polishing-section">
+      <div class="polishing-inner">
+        <div class="section-header">
+          <span class="chapter-kicker">06 / 溫潤成器</span>
+          <h2 class="section-title">拋光 — 從啞光到玻璃光</h2>
+        </div>
+
+        <div class="polishing-lead-card">
+          <div class="sketch-artist-highlight">受訪工匠說︰「這是決定翡翠價值的最後一步。」</div>
+          <p>
+            拋光是玉器從「料」到「器」的最後階段。拋光前後的視覺反差極大，啞光的玉件會在拋光後呈現玻璃光澤，判若兩物。玉器拋光的光澤主要透過物理微細研磨表面而形成，先用較粗的砂輪把表面打平，再以更細的磨料磨掉刮痕，配以拋光粉磨到平滑及可反射光線，將啞光打磨成玻璃光。
+          </p>
+          <p>
+            此工序極度依賴拋光工匠的觸覺與手感︰用指腹感覺玉器表面是否平滑，在燈光下轉動玉器，觀察是否有均勻的玻璃光。但過度打磨反而會磨平玉器內的「種水」及線條，破壞雕刻的藝術神韻與結構線條，又可能會因過熱而爆裂，導致玉器嚴重貶值。
+          </p>
+          <p>
+            好的拋光是「讓玉自己發光」︰拋得剛剛好，種水會出來；拋過頭，種水反而被磨掉。
+          </p>
+        </div>
+
+
+        <div class="polishing-video-card" aria-label="拋光過程影片 5. jade display">
+          <div class="polishing-video-frame">
+            <video id="polishing-display-video" src="5. jade display.mp4" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="media-footer">
+            <span class="photo-source-label">拋光後的玉觀音，整體呈現出一種溫潤的玻璃光。影片來源︰受訪者提供</span>
+            <span class="media-tag">拋光紀實</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 銷售與流通章節（位於拋光之後、現代生命意義之前） -->
+    <section id="trade-stage" class="trade-section" aria-label="銷售與流通">
+      <div class="trade-inner">
+        <div class="section-header">
+          <span class="chapter-kicker">07 / 市場流轉與價值形成</span>
+          <h2 class="section-title">銷售與流通</h2>
+          <p></p>
+        </div>
+
+        <div class="trade-lead-card">
+          <p>
+            玉器完成拋光後進入流通環節，會由香港的玉器商人從四會、揭陽及平洲的工場運至香港的批發中心及零售店舖。
+          </p>
+          <p>
+            流通環節中，同一塊玉料或不同品級的翡翠，經過原石交易、料塊分切、製作加工與品牌溢價後，最終呈現出不同的市場價格走勢。玉器的價格走勢隨品級與流通路徑而異。即使是一件貨物，在批發中心與零售店舖的價值可能差距數倍。而實體玉器市場內則是買賣雙方直接對話、判斷種水與眼緣、協商與交易的重要場合。
+          </p>
+        </div>
+
+        <div class="trade-grid">
+          <!-- Chart.js 價格對比柱狀圖 -->
+          <div class="trade-card">
+            <div>
+              <div class="trade-card-header">
+                <h3 class="trade-card-title">翡翠品級與流通階段價格對比</h3>
+                <div class="trade-mode-btns" role="group" aria-label="切換價格對比視角">
+                  <button type="button" class="trade-mode-btn is-active" data-chart-mode="grade">依品級對比</button>
+                  <button type="button" class="trade-mode-btn" data-chart-mode="channel">依流通環節</button>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="jadePriceChart" aria-label="翡翠價格對比柱狀圖"></canvas>
+              </div>
+            </div>
+            <div class="trade-note" id="trade-chart-note">
+              說明：由受訪者提供資料，柱形圖高度僅作走勢與價格高低關係參考，實際價值視乎種水、色澤與市場行情浮動。以上資訊僅為相對走勢參考，並非絕對價格。
+            </div>
+          </div>
+
+          <!-- Swiper.js 市場實景照片幻燈片 -->
+          <div class="trade-card">
+            <div>
+              <div class="trade-card-header">
+                <h3 class="trade-card-title">玉器市場實景</h3>
+                <span class="media-tag">市場紀實</span>
+              </div>
+
+              <div class="swiper market-swiper" id="marketSwiper">
+                <div class="swiper-wrapper" id="marketSwiperWrapper"></div>
+                <div class="swiper-button-prev" aria-label="上一張市場照片"></div>
+                <div class="swiper-button-next" aria-label="下一張市場照片"></div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+
+            <div class="trade-note">
+              以左右箭頭或下方圓點手動切換不同玉器市場實景。
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 第三層：生命意義 ==================== -->
+  <div id="tier-3" class="tier-block" data-tier="3">
+    <section id="life-meaning-stage" class="life-meaning-section" aria-label="現代生命意義">
+      <div class="life-meaning-inner">
+        <div class="section-header">
+          <span class="chapter-kicker">08 / 當代流轉與寄託</span>
+          <h2 class="section-title">現代生命意義</h2>
+          <p>點擊任一相片查看詳情，並可透過下方縮圖切換其他相片。</p>
+        </div>
+
+        <!-- 初始四宮格（放大版） -->
+        <div class="quad-grid" id="life-quad-grid">
+          <div class="quad-card" data-life-idx="0">
+            <div class="quad-photo-box" id="life-quad-photo-0"></div>
+          </div>
+
+          <div class="quad-card" data-life-idx="1">
+            <div class="quad-photo-box" id="life-quad-photo-1"></div>
+          </div>
+
+          <div class="quad-card" data-life-idx="2">
+            <div class="quad-photo-box" id="life-quad-photo-2"></div>
+          </div>
+
+          <div class="quad-card" data-life-idx="3">
+            <div class="quad-photo-box" id="life-quad-photo-3"></div>
+          </div>
+
+          <div class="quad-card" data-life-idx="4">
+            <div class="quad-photo-box" id="life-quad-photo-4"></div>
+          </div>
+        </div>
+
+        <!-- 點擊後聚焦視圖（放大版） -->
+        <div class="life-focus-view" id="life-focus-view">
+          <div class="life-left-column">
+            <div class="life-main-photo-wrap" id="life-main-photo-wrap"></div>
+            <div class="life-source-box" id="life-source-box"></div>
+            <div class="life-other-thumbs" id="life-other-thumbs"></div>
+          </div>
+
+          <div class="life-right-column">
+            <div class="life-title-bar">
+              <h3 class="life-detail-title" id="life-detail-title"></h3>
+            </div>
+            <div class="life-desc-bar" id="life-desc-bar"></div>
+            <button type="button" class="life-back-btn" id="life-back-btn">← 返回</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 第四層：結語 ==================== -->
+  <div id="tier-4" class="tier-block" data-tier="4">
+    <section id="epilogue-stage" class="epilogue-section" aria-label="結語">
+      <div class="epilogue-layout">
+        <div class="epilogue-image-side">
+          <img src="0. Jade_1.webp" alt="現代玉器生命史封面翡翠珠鏈" class="epilogue-cover-img" />
+          <div class="epilogue-source-box">全球最昂貴的翡翠珠寶（圖片來源︰蘇富比）</div>
+        </div>
+
+        <div class="epilogue-text-side">
+          <span class="epilogue-kicker">09 / 結詞</span>
+          <h2 class="epilogue-heading">玉之餘韻</h2>
+
+          <div class="epilogue-scroll-stage" id="epilogue-scroll-stage" title="向上或向下滾動切換結語內容">
+            <div class="epilogue-layer-item is-active" data-epilogue-idx="0">一件現代玉器，始於緬甸礦場的泥濘與粉塵，經過賭石的一刀、畫稿的取捨、雕刻的千次落刀，最後在拋光中泛起玻璃光。我們談翡翠，慣常只談它的種水及顏色，卻很少談起這一路上有多少人的心血與汗水，被凝固在同一塊石頭裡。</div>
+            <div class="epilogue-layer-item" data-epilogue-idx="1">沿著玉器的生命歷程往回看，每個環節是技術，也是判斷：商人憑膽識押注原石，工匠憑眼光決定在哪裡落刀。價值並非只是天生藏在玉中，更是在風險與層層協商之中被生產出來。</div>
+            <div class="epilogue-layer-item" data-epilogue-idx="2">當我們撫過那串手珠時，不只是那溫潤的觸感，還有一段仍在延續的旅程 — 來自緬甸礦場的重量，也來自工匠的手藝或家人的祝福。</div>
+            <div class="epilogue-layer-item epilogue-final-quote" data-epilogue-idx="3">玉，從來不只是石頭。</div>
+          </div>
+
+          <div class="epilogue-controls">
+            <button type="button" class="epilogue-nav-btn" id="epilogue-prev">↑ 上一層</button>
+            <div class="epilogue-dots" aria-label="結語四層切換">
+              <button type="button" class="epilogue-dot-btn is-active" data-epilogue-dot="0" aria-label="結語內容 1"></button>
+              <button type="button" class="epilogue-dot-btn" data-epilogue-dot="1" aria-label="結語內容 2"></button>
+              <button type="button" class="epilogue-dot-btn" data-epilogue-dot="2" aria-label="結語內容 3"></button>
+              <button type="button" class="epilogue-dot-btn" data-epilogue-dot="3" aria-label="結語內容 4"></button>
+            </div>
+            <button type="button" class="epilogue-nav-btn" id="epilogue-next">↓ 下一層</button>
+            <span id="epilogue-counter">1 / 4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第四層下方：Reference 摺疊區塊（預設隱藏） -->
+      <div class="reference-wrapper" id="reference-wrapper">
+        <button
+          type="button"
+          class="reference-toggle-btn"
+          id="reference-toggle-btn"
+          aria-expanded="false"
+          aria-controls="reference-panel"
+        >
+          <span id="reference-toggle-text">顯示 Reference</span>
+        </button>
+
+        <div class="reference-panel" id="reference-panel" hidden>
+          <p class="reference-heading">Reference:</p>
+          <ul class="reference-list">
+            <li>
+              BBC Worklife. (2016, May 11). Why this green stone can be worth more than gold.
+              <a href="https://www.bbc.com/worklife/article/20160511-why-this-green-stone-can-be-worth-more-than-gold" target="_blank" rel="noopener noreferrer">https://www.bbc.com/worklife/article/20160511-why-this-green-stone-can-be-worth-more-than-gold</a>
+            </li>
+            <li>
+              Fishbein, E. (2020, August 19). Jade mine disaster shows why Myanmar’s ethnic minorities won’t vote for Aung San Suu Kyi’s party again. <em>Foreign Policy</em>.
+              <a href="https://foreignpolicy.com/2020/08/19/jade-mining-disaster-ethnic-minorities-lose-patience-myanmar-leadership-aung-san-suu-kyi-peace-process/" target="_blank" rel="noopener noreferrer">https://foreignpolicy.com/2020/08/19/jade-mining-disaster-ethnic-minorities-lose-patience-myanmar-leadership-aung-san-suu-kyi-peace-process/</a>
+            </li>
+            <li>
+              Global Witness. (2021). <em>Jade and conflict: Myanmar’s vicious circle</em>.
+              <a href="https://gw.hacdn.io/media/documents/Jade_and_Conflict_-_High_res_-_June_2021_JTEDeAL.pdf" target="_blank" rel="noopener noreferrer">https://gw.hacdn.io/media/documents/Jade_and_Conflict_-_High_res_-_June_2021_JTEDeAL.pdf</a>
+            </li>
+            <li>
+              Hsu, T., &amp; Lucas, A. (2014, August 14). Jadeite manufacturing and trading hubs in Guangdong, China. Gemological Institute of America.
+              <a href="https://www.gia.edu/dam/migrated-assets/docs/doc1/jadeite_trading_centers.pdf" target="_blank" rel="noopener noreferrer">https://www.gia.edu/dam/migrated-assets/docs/doc1/jadeite_trading_centers.pdf</a>
+            </li>
+            <li>
+              Hsu, T., &amp; Lucas, A. (2014, May 30). Witnessing the creation of jadeite masterpieces. Gemological Institute of America.
+              <a href="https://www.gia.edu/cn/gia-news-research-mazu-jadeite-lucas" target="_blank" rel="noopener noreferrer">https://www.gia.edu/cn/gia-news-research-mazu-jadeite-lucas</a>
+            </li>
+            <li>
+              Hsu, T., Makepeace, K., Lucas, A., &amp; Makepeace, N. (2015, October 26). The nephrite jade road: Evolution of the green nephrite market. Gemological Institute of America.
+              <a href="https://www.gia.edu/cn/gia-news-research/nephrite-jade-road-evolution-green-nephrite-market" target="_blank" rel="noopener noreferrer">https://www.gia.edu/cn/gia-news-research/nephrite-jade-road-evolution-green-nephrite-market</a>
+            </li>
+            <li>
+              McCafferty, G. (2016, September 26). Shining a light on jade’s secrets. CNN.
+              <a href="https://edition.cnn.com/style/gallery/jade-jewelry" target="_blank" rel="noopener noreferrer">https://edition.cnn.com/style/gallery/jade-jewelry</a>
+            </li>
+            <li>
+              Nachemson, A., &amp; Thu, E. T. (2020, November 24). 暗流洶湧的緬甸翡翠開採. 對話地球.
+              <a href="https://dialogue.earth/zh/8/68766/" target="_blank" rel="noopener noreferrer">https://dialogue.earth/zh/8/68766/</a>
+            </li>
+            <li>
+              Soe Soe Htoon, &amp; Henschke, R. (2020, August 3). ‘I feel guilty for surviving’: The deadly hunt for jade in Myanmar. BBC News.
+              <a href="https://www.bbc.com/news/world-asia-53568497" target="_blank" rel="noopener noreferrer">https://www.bbc.com/news/world-asia-53568497</a>
+            </li>
+            <li>
+              Sotheby’s. (2014). The Hutton-Mdivani jadeite necklace (Lot 1847). In <em>Magnificent jewels and jadeite</em> [Auction catalogue]. Sotheby’s Hong Kong.
+              <a href="https://www.sothebys.com/en/auctions/ecatalogue/2014/magnificent-jewels-jadeite-hk0518/lot.1847.html" target="_blank" rel="noopener noreferrer">https://www.sothebys.com/en/auctions/ecatalogue/2014/magnificent-jewels-jadeite-hk0518/lot.1847.html</a>
+            </li>
+            <li>
+              中國地質科學院礦產資源研究所. (2010, February 25). 寶玉石資源產在哪兒——國外寶玉石資源分佈介紹.
+              <a href="http://www.imr.cgs.gov.cn/knowledge/jewel/distribution/249.htm" target="_blank" rel="noopener noreferrer">http://www.imr.cgs.gov.cn/knowledge/jewel/distribution/249.htm</a>
+            </li>
+            <li>
+              歐陽秋眉, 施光海, 張薇, 文家怡, 嚴軍. (2017). 危地馬拉翡翠的化學成分及寶石學特徵 [The chemical composition &amp; gemmological characteristics of Fei Cui from Guatemala]. <em>The Journal of the Gemmological Association of Hong Kong, 38</em>, 84–89.
+              <a href="http://www.gahk.org/journal/2017/a17.pdf" target="_blank" rel="noopener noreferrer">http://www.gahk.org/journal/2017/a17.pdf</a>
+            </li>
+            <li>
+              施光海, 雷瑋琰. (2018). 世界上翡翠的產地及特色. 紫禁城, (5), 42–53.
+              <a href="https://www.dpm.org.cn/jades/talk/253114.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/jades/talk/253114.html</a>
+            </li>
+            <li>
+              發現糸魚川. (n.d.). 關於糸魚川.
+              <a href="https://discover-itoigawa.com/zh-tw/about-itoigawa/" target="_blank" rel="noopener noreferrer">https://discover-itoigawa.com/zh-tw/about-itoigawa/</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Popup 彈窗（共用於地圖標記與雕刻熱點） -->
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup-card">
+      <button type="button" class="popup-close" id="popup-close">&times;</button>
+      <div id="popup-tag" style="color:#C4A35A;font-size:0.85rem;font-weight:700;"></div>
+      <h3 class="popup-title" id="popup-title"></h3>
+      <div id="popup-body"></div>
+    </div>
+  </div>
+
+  <!-- 外部函式庫：Scrollama、Chart.js、Swiper.js -->
+  <script src="https://unpkg.com/scrollama"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    const locationData = {
+      myanmar: {
+        tag: "世界翡翠心臟",
+        title: "緬甸",
+        status: "全球寶石級與商業級翡翠的主要來源地，中國市場幾乎全部來自此處。",
+        mines: "北部克欽邦霧露河流域，有帕敢、後江、會卡、木那、莫西沙等場口。",
+        features: [
+          "顏色最豐富：綠（帝王綠、陽綠）、紫（紫羅蘭）、紅、黑、白、黃等，可多色共存。",
+          "質地與透明度最高：可出玻璃種、冰種等高水頭、高透明度料。",
+          "結構細膩，次生礦的原石常有皮殼，適合「賭石」。",
+          "原生礦棱角分明、透明度較低，多用於大件或中低檔擺件。"
+        ],
+        value: "最高，老坑玻璃種翡翠為市場最優質玉石。"
+      },
+      guatemala: {
+        tag: "全球第二大商業產地",
+        title: "危地馬拉",
+        status: "全球第二大有商業價值的產地，近年在中國市場占比上升。",
+        mines: "莫塔瓜河谷的中生代白堊紀蛇紋岩帶中。",
+        features: [
+          "出產「硬玉岩」（稱「危料」），顏色多樣（墨綠、藍綠、綠等），但普遍偏暗，飽和度、透明度與明度較低。",
+          "多為粗粒結構，質地不如緬甸。",
+          "在歐美市場接受度較高。",
+          "近年高色料品質有所提升，性價比突出。"
+        ],
+        value: ""
+      },
+      japan: {
+        tag: "日本國石",
+        title: "日本",
+        status: "糸魚川翡翠是日本的國石。",
+        mines: "日本天然翡翠原石產地為小瀧川翡翠峽與青海川翡翠峽（位於新潟縣糸魚川）。",
+        features: [
+          "較少鮮艷顏色，多為深綠色或灰白色，質地堅硬、結晶顆粒較粗。",
+          "透明度低，產量小，寶石級極少。",
+          "糸魚川翡翠歷史悠久，繩文時代已有使用，但目前已禁上大規模開採。"
+        ],
+        value: ""
+      },
+      russia: {
+        tag: "中低端玉飾",
+        title: "俄羅斯",
+        status: "",
+        mines: "烏拉爾山脈及西伯利亞地區。",
+        features: [
+          "結晶顆粒較粗，質地多為不透明。",
+          "多為白玉或綠玉，綠色品質與透明度整體低於緬甸，只有極少接近寶石級的綠色石料。",
+          "中低端原料，主要用於中低檔擺件或飾物。"
+        ],
+        value: ""
+      }
+    };
+
+    const hotspotData = {
+      machine: {
+        tag: "雕刻設備｜放大檢視與局部熱點",
+        title: "雕刻機放大檢視器",
+        purpose: "此處呈現雕刻機局部放大畫面，可點選左側「冷卻水喉」或右側「雕刻機頭」熱點查看說明。",
+        detail: "透過局部放大可更清楚觀察冷卻水流位置與機頭的運作狀態。",
+        magnifierSrc: "4. machine close up.jpeg",
+        subHotspots: {
+          water: {
+            label: "冷卻水喉",
+            pinStyle: "top: 55%; left: 32%;",
+            labelSide: "left",
+            title: "冷卻水喉",
+            desc: "冷卻水喉負責持續輸送冷卻水流至玉器接觸點，降溫並沖走石粉。"
+          },
+          head: {
+            label: "雕刻機頭",
+            pinStyle: "top: 44%; left: 53%;",
+            title: "雕刻機頭",
+            desc: "機頭會高速旋轉進行精準切割，故工匠需要不同大小的機頭運作。",
+            closeupSrc: "4. various tool.jpeg"
+          }
+        }
+      }
+    };
+
+    /* 畫稿對比 */
+    const sketchPairs = [
+      {
+        label: "第 1 組對比",
+        sketchSrc: "3. comparison 3_1.jpeg",
+        finishedSrc: "3. comparison 3_2.jpeg",
+        sketchTitle: "畫稿 03",
+        finishedTitle: "成品 03",
+        shiftRight: false,
+        caption: "圖片來源︰受訪者提供"
+      },
+      {
+        label: "第 2 組對比",
+        sketchSrc: "3. comparison 1_1.jpeg",
+        finishedSrc: "3. comparison 1_2.jpeg",
+        sketchTitle: "畫稿 01",
+        finishedTitle: "成品 01",
+        shiftRight: false,
+        caption: "圖片來源︰受訪者提供"
+      },
+      {
+        label: "第 3 組對比",
+        sketchSrc: "3. comparison 2_1.jpeg",
+        finishedSrc: "3. comparison 2_2.jpeg",
+        sketchTitle: "畫稿 02",
+        finishedTitle: "成品 02",
+        shiftRight: true,
+        caption: "圖片來源︰受訪者提供"
+      }
+    ];
+
+    /* 銷售與流通：玉器市場實景按次序加入 */
+    const marketSlides = [
+      {
+        photoSrc: "6. classificationn_before.jpeg",
+        alt: "玉器市場實景 - 貨頭與貨尾分類前",
+        caption: "即使是同一塊石頭同一批次，玉飾還是會按種水及顏色分為「貨頭」及「貨尾」，以不同價格出售。（圖片來源︰受訪者提供）"
+      },
+      {
+        photoSrc: "6. classificationn_after.jpeg",
+        alt: "玉器市場實景 - 貨頭與貨尾分類後",
+        caption: "即使是同一塊石頭同一批次，玉飾還是會按種水及顏色分為「貨頭」及「貨尾」，以不同價格出售。（圖片來源︰受訪者提供）"
+      },
+      {
+        photoSrc: "6. certificate.jpeg",
+        alt: "玉器市場實景 - 翡翠鑑定證書",
+        caption: "一張薄薄的鑑定證明，定義了玉器的等級，為其價值設下了清晰的基準，成為在流轉過程中最有力的「身份證」。（圖片來源︰受訪者提供）"
+      },
+      {
+        photoSrc: "6. market_3.jpeg",
+        alt: "玉器市場實景 - 高檔玉飾飾櫃保護",
+        caption: "對較高檔、有種水、顏色的玉飾，商店通常配以飾櫃，將商品鎖起好好保護。（圖片來源︰筆者攝）"
+      },
+      {
+        photoSrc: "6. jade market display at myanmar_bbc.webp",
+        alt: "玉器市場實景 - 緬甸玉器市場掛吊展示",
+        caption: "玉器市場的商品品質不高，故會以掛吊的形式吊起較為普通的玉戒指及玉鐲銷售，供路人觸摸。（圖片來源︰BBC）"
+      },
+      {
+        photoSrc: "6. market_2.jpeg",
+        alt: "玉器市場實景 - 香港廣東道玉器街商店",
+        caption: "廣東道是香港的「玉器街」，道上大部分的商店均從事玉器相關行業。（圖片來源︰筆者攝）"
+      },
+      {
+        photoSrc: "6. market_1.jpeg",
+        alt: "玉器市場實景 - 廣東道玉器街及玉器市場",
+        caption: "廣東道玉器街及玉器市場介紹（圖片來源︰筆者攝）"
+      }
+    ];
+
+    const lifeMeaningItems = [
+      {
+        shortLabel: "相片 01",
+        photoSrc: "7. jessica chastain.jpg",
+        source: "圖片來源︰CNN",
+        title: "時尚配飾與個人美學",
+        paragraphs: [
+          "翡翠手鐲、吊墜、戒指等玉飾是常見的日常珠寶飾品，兼具溫潤光澤與東方美學，可為穿著增添雅致氣質。而現代玉雕不再局限於傳統紋飾，越來越多設計師結合簡約線條與當代審美，使得玉飾更貼近日常造型。",
+          "圖示為著名演員Jessica Chastain於2014年出席電影《星際效應》洛杉磯首映會時佩戴翡翠耳環，展現中西合璧的古典韻味，讓翠綠綻放獨特光芒。"
+        ]
+      },
+      {
+        shortLabel: "相片 02",
+        photoSrc: "7. mother&son.jpeg",
+        source: "圖片來源︰受訪者提供",
+        title: "情感寄託與家庭傳承",
+        paragraphs: [
+          "在婚嫁、生日或重要節日，贈送玉器常寓意平安。而長輩將玉器傳給晚輩，承載家族記憶、關愛與祝福，成為跨越世代的情感信物。",
+          "圖示為一對母子所佩戴的玉飾，兩件飾品均取自同一塊原石。受訪者表示這對玉飾不僅寄託了祈求平安的祝願，同源而生的特性更象徵著母子間血脈相連的深厚情感。"
+        ]
+      },
+      {
+        shortLabel: "相片 03",
+        photoSrc: "7. hand.jpeg",
+        source: "圖片來源︰筆者攝",
+        title: "心理寄託與內在修養",
+        paragraphs: [
+          "許多人佩戴或把玩玉器，視為求取平安、順遂的心理寄託，透過撫摸玉石的溫潤質感，在高速的現代生活中帶來安定感。",
+          "圖示為受訪者經常佩戴的玉手珠，她認為在思考時撫摸手珠可更集中精神，緩解思考時的焦慮，有助於穩定情緒。"
+        ]
+      },
+      {
+        shortLabel: "相片 04",
+        photoSrc: "7. jade chess.png",
+        source: "圖片來源︰故宮博物院",
+        title: "文化認同與藝術收藏",
+        paragraphs: [
+          "玉器承載著中華文化「溫潤如玉」的意義，是認識與傳承中華玉文化的重要載體。質地優良、工藝精湛或具歷史文化價值的玉器，在藝術市場與收藏界具鑑賞與資產配置意義。",
+          "圖示為故宮博物院所藏的清代白玉碧玉象棋子，製作十分精美。"
+        ]
+      },
+      {
+        shortLabel: "相片 05",
+        photoSrc: "7. Eyeglasses.jpeg",
+        source: "圖片來源︰筆者攝",
+        title: "血與汗",
+        paragraphs: [
+          "玉器工作日常需要注目於或大或小的美玉上，全神貫注去審視每一處細節。無數個伏案雕琢的日夜，專注在玉石上留下溫潤的光澤，卻也悄然透支了工匠的眼力。",
+          "受訪工匠自1988年起從事玉器製造業。玉器對他而言，既是汗水，也是血淚。除了手上受過無數大大小小的傷，長年專注於毫釐之間的精雕細琢，眼睛感覺比同齡人老化得快，日常需要配以不同度數的老花眼鏡，以應對生活起居與繁複工序的不同需求。"
+        ]
+      }
+    ];
+
+    /* 第四層 Reference 顯示或隱藏切換 */
+    (function initReferenceToggle() {
+      const btn = document.getElementById('reference-toggle-btn');
+      const panel = document.getElementById('reference-panel');
+      const labelEl = document.getElementById('reference-toggle-text');
+      if (!btn || !panel || !labelEl) return;
+
+      btn.addEventListener('click', function () {
+        const isOpen = panel.classList.toggle('is-open');
+        panel.hidden = !isOpen;
+        btn.setAttribute('aria-expanded', String(isOpen));
+        labelEl.textContent = isOpen ? '隱藏 Reference' : '顯示 Reference';
+      });
+    })();
+
+    const vanishOrder = [
+      'item-hint',
+      'item-smoke',
+      'item-halo',
+      'item-jade',
+      'item-seal',
+      'item-ornament',
+      'item-sub',
+      'item-title',
+      'enter-btn'
+    ];
+
+    document.getElementById('enter-btn').addEventListener('click', function () {
+      vanishOrder.forEach(function (id, index) {
+        setTimeout(function () {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('vanish');
+        }, index * 150);
+      });
+
+      setTimeout(function () {
+        document.getElementById('white-intro').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () {
+          vanishOrder.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('vanish');
+          });
+        }, 1000);
+      }, vanishOrder.length * 150 + 420);
+    });
+
+    let stageStep = 1;
+    document.getElementById('white-intro').addEventListener('click', function () {
+      if (stageStep === 1) {
+        stageStep = 2;
+        document.getElementById('stage-1').classList.remove('active');
+        document.getElementById('stage-2').classList.add('active');
+        document.getElementById('stage-tip').textContent = '點擊前往現代主要玉石出產地 →';
+      } else {
+        document.getElementById('origin-map').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    const popupOverlay = document.getElementById('popup-overlay');
+    document.querySelectorAll('.map-marker').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const locKey = btn.getAttribute('data-location');
+        const info = locationData[locKey];
+        if (!info) return;
+        document.getElementById('popup-tag').textContent = info.tag;
+        document.getElementById('popup-title').textContent = info.title;
+        let html = '';
+        if (info.status) html += '<div class="info-block"><div class="info-label">地位</div><p>' + info.status + '</p></div>';
+        if (info.mines) html += '<div class="info-block"><div class="info-label">主要產地／礦區</div><p>' + info.mines + '</p></div>';
+        if (info.features && info.features.length) {
+          html += '<div class="info-block"><div class="info-label">特點</div><ul class="feature-list">';
+          info.features.forEach(function (f) { html += '<li>' + f + '</li>'; });
+          html += '</ul></div>';
+        }
+        if (info.value) html += '<div class="value-highlight"><strong>商業價值：</strong>' + info.value + '</div>';
+        if (locKey === 'myanmar') {
+          html += '<div class="popup-more-wrap"><button type="button" class="popup-more-btn" id="popup-myanmar-more">查看更多 →</button></div>';
+        }
+        document.getElementById('popup-body').innerHTML = html;
+        popupOverlay.classList.add('open');
+
+        const moreBtn = document.getElementById('popup-myanmar-more');
+        if (moreBtn) {
+          moreBtn.addEventListener('click', function () {
+            popupOverlay.classList.remove('open');
+            const minesEl = document.getElementById('myanmar-mines');
+            if (minesEl) minesEl.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      });
+    });
+
+    const hotspotPins = document.querySelectorAll('.hotspot-pin');
+    hotspotPins.forEach(function (pin) {
+      pin.addEventListener('click', function () {
+        const key = pin.getAttribute('data-hotspot');
+        const info = hotspotData[key];
+        if (!info) return;
+
+        hotspotPins.forEach(function (p) { p.classList.remove('active'); });
+        pin.classList.add('active');
+
+        document.getElementById('popup-tag').textContent = info.tag;
+        document.getElementById('popup-title').textContent = info.title;
+
+        let html = '';
+        html += '<div class="info-block"><div class="info-label">檢視說明</div><p>' + info.purpose + '</p></div>';
+        html += '<div class="info-block"><div class="info-label">工藝細節</div><p>' + info.detail + '</p></div>';
+
+        if (key === 'machine' && info.subHotspots) {
+          html +=
+            '<div class="machine-magnifier-box">' +
+              '<div class="machine-magnifier-title">' +
+                '<span>放大檢視器</span>' +
+                '<span style="font-size:0.78rem;color:#9E2B25;">點擊熱點查看說明／特寫</span>' +
+              '</div>' +
+              '<div class="machine-magnifier-canvas">' +
+                '<img src="' + info.magnifierSrc + '" alt="雕刻機放大檢視畫面" />' +
+                '<button type="button" class="sub-hotspot-pin' + (info.subHotspots.water.labelSide === 'left' ? ' label-left' : '') + '" style="' + info.subHotspots.water.pinStyle + '" data-sub-key="water">' +
+                  '<span class="sub-hotspot-dot">+</span>' +
+                  '<span class="sub-hotspot-label">' + info.subHotspots.water.label + '</span>' +
+                '</button>' +
+                '<button type="button" class="sub-hotspot-pin" style="' + info.subHotspots.head.pinStyle + '" data-sub-key="head">' +
+                  '<span class="sub-hotspot-dot">+</span>' +
+                  '<span class="sub-hotspot-label">' + info.subHotspots.head.label + '</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="sub-hotspot-detail-panel" id="sub-hotspot-detail-panel">' +
+                '請點擊上方「冷卻水喉」（左）或「雕刻機頭」（右）熱點。' +
+              '</div>' +
+            '</div>';
+        }
+
+        document.getElementById('popup-body').innerHTML = html;
+        popupOverlay.classList.add('open');
+
+        if (key === 'machine' && info.subHotspots) {
+          const subPins = popupOverlay.querySelectorAll('.sub-hotspot-pin');
+          const detailPanel = popupOverlay.querySelector('#sub-hotspot-detail-panel');
+          subPins.forEach(function (subBtn) {
+            subBtn.addEventListener('click', function () {
+              const subKey = subBtn.getAttribute('data-sub-key');
+              const subInfo = info.subHotspots[subKey];
+              if (!subInfo || !detailPanel) return;
+
+              subPins.forEach(function (b) { b.classList.remove('is-selected'); });
+              subBtn.classList.add('is-selected');
+
+              const closeupHtml = subInfo.closeupSrc
+                ? '<img src="' + subInfo.closeupSrc + '" alt="' + subInfo.title + ' 放大特寫" />'
+                : '';
+
+              detailPanel.innerHTML =
+                '<div style="font-weight:700;color:#1C1C1A;margin-bottom:4px;">' + subInfo.title + '</div>' +
+                '<p style="margin:0;">' + subInfo.desc + '</p>' +
+                closeupHtml;
+            });
+          });
+        }
+      });
+    });
+
+    document.getElementById('popup-close').addEventListener('click', function () {
+      popupOverlay.classList.remove('open');
+    });
+
+    popupOverlay.addEventListener('click', function (e) {
+      if (e.target === popupOverlay) popupOverlay.classList.remove('open');
+    });
+
+    const mineMediaPanels = Array.from(document.querySelectorAll('.mine-media-panel'));
+    const mineTriggers = Array.from(document.querySelectorAll('.mine-step-trigger'));
+    let currentMineIndex = 0;
+
+    function setMinePhoto(index) {
+      if (!mineMediaPanels.length) return;
+      const total = mineMediaPanels.length;
+      currentMineIndex = ((index % total) + total) % total;
+
+      mineMediaPanels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-active', idx === currentMineIndex);
+      });
+
+      mineTriggers.forEach(function (trigger, idx) {
+        trigger.classList.toggle('is-active', idx === currentMineIndex);
+      });
+    }
+
+    mineMediaPanels.forEach(function (panel, idx) {
+      const frame = panel.querySelector('.mine-landscape-frame');
+      if (frame) {
+        frame.addEventListener('click', function () {
+          setMinePhoto(idx + 1);
+        });
+      }
+    });
+
+    mineTriggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        const idx = Number(trigger.getAttribute('data-mine-index'));
+        setMinePhoto(idx);
+      });
+    });
+
+    const cuttingSteps = document.querySelectorAll('#cutting-stage .scrolly-step');
+    const cuttingMediaPanels = document.querySelectorAll('#cutting-stage .media-panel');
+
+    function activateCuttingStep(stepEl) {
+      if (!stepEl) return;
+      cuttingSteps.forEach(function (s) { s.classList.remove('is-active'); });
+      stepEl.classList.add('is-active');
+
+      const targetMediaId = stepEl.getAttribute('data-media');
+      cuttingMediaPanels.forEach(function (panel) {
+        panel.classList.toggle('is-active', panel.id === targetMediaId);
+      });
+    }
+
+    cuttingSteps.forEach(function (stepEl) {
+      stepEl.addEventListener('click', function () {
+        activateCuttingStep(stepEl);
+      });
+    });
+
+    const carvingSteps = document.querySelectorAll('#carving-stage .carving-step');
+    const carvingMediaPanels = document.querySelectorAll('#carving-stage .carving-media-panel');
+
+    function activateCarvingStep(stepEl) {
+      if (!stepEl) return;
+      carvingSteps.forEach(function (s) { s.classList.remove('is-active'); });
+      stepEl.classList.add('is-active');
+
+      const targetMediaId = stepEl.getAttribute('data-carving-media');
+      carvingMediaPanels.forEach(function (panel) {
+        panel.classList.toggle('is-active', panel.id === targetMediaId);
+      });
+    }
+
+    carvingSteps.forEach(function (stepEl) {
+      stepEl.addEventListener('click', function () {
+        activateCarvingStep(stepEl);
+      });
+    });
+
+    if (typeof scrollama === 'function') {
+      const cuttingScroller = scrollama();
+      cuttingScroller
+        .setup({
+          step: '#cutting-stage .scrolly-step',
+          offset: 0.5
+        })
+        .onStepEnter(function (response) {
+          activateCuttingStep(response.element);
+        });
+
+      const carvingScroller = scrollama();
+      carvingScroller
+        .setup({
+          step: '#carving-stage .carving-step',
+          offset: 0.5
+        })
+        .onStepEnter(function (response) {
+          activateCarvingStep(response.element);
+        });
+
+      window.addEventListener('resize', function () {
+        cuttingScroller.resize();
+        carvingScroller.resize();
+      });
+    }
+
+    /* 畫稿層影片：只保留「重新播放」按鈕，不再中途暫停 */
+    (function initJadeDisplayVideo() {
+      const video = document.getElementById('jade-display-video');
+      const replayBtn = document.getElementById('jade-replay-btn');
+      if (!video || !replayBtn) return;
+
+      replayBtn.addEventListener('click', function () {
+        video.currentTime = 0;
+        video.play();
+      });
+    })();
+
+    function bindSwipeComparator(config) {
+      const container = document.getElementById(config.containerId);
+      const leftLayer = document.getElementById(config.leftLayerId);
+      const rightLayer = document.getElementById(config.rightLayerId);
+      const rangeInput = document.getElementById(config.rangeId);
+      if (!container || !leftLayer || !rightLayer || !rangeInput) return null;
+
+      let isDragging = false;
+
+      function setSplit(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        container.style.setProperty('--split', clamped.toFixed(1) + '%');
+        rangeInput.value = Math.round(clamped);
+      }
+
+      function updateFromX(clientX) {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width) return;
+        setSplit(((clientX - rect.left) / rect.width) * 100);
+      }
+
+      container.addEventListener('pointerdown', function (e) {
+        isDragging = true;
+        container.setPointerCapture(e.pointerId);
+        updateFromX(e.clientX);
+      });
+
+      container.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        updateFromX(e.clientX);
+      });
+
+      function stopDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (e && container.hasPointerCapture(e.pointerId)) {
+          container.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      container.addEventListener('pointerup', stopDrag);
+      container.addEventListener('pointercancel', stopDrag);
+
+      rangeInput.addEventListener('input', function () {
+        setSplit(Number(rangeInput.value));
+      });
+
+      return {
+        setContent: function (leftHtml, rightHtml) {
+          leftLayer.innerHTML = leftHtml;
+          rightLayer.innerHTML = rightHtml;
+          setSplit(50);
+        }
+      };
+    }
+
+    /* 畫稿前後對比器 */
+    const sketchSwipe = bindSwipeComparator({
+      containerId: 'swipe-container',
+      leftLayerId: 'swipe-left-layer',
+      rightLayerId: 'swipe-right-layer',
+      rangeId: 'swipe-range'
+    });
+
+    const swipePairDesc = document.getElementById('swipe-pair-desc');
+    const pairTabBtns = document.querySelectorAll('.pair-tab-btn');
+
+    function renderSketchPair(index) {
+      const pair = sketchPairs[index] || sketchPairs[0];
+      const rightImgClass = pair.shiftRight ? 'swipe-photo shift-right' : 'swipe-photo';
+      const leftHtml = pair.sketchSrc
+        ? '<img src="' + pair.sketchSrc + '" alt="' + pair.sketchTitle + '" class="swipe-photo" />'
+        : '<div class="placeholder-canvas sketch-bg">' +
+            '<span class="placeholder-badge">左側：畫稿預留</span>' +
+            '<div class="placeholder-title">' + pair.sketchTitle + '</div>' +
+            '<div class="placeholder-path">填入 sketchSrc 即可顯示畫稿圖片</div>' +
+          '</div>';
+
+      const rightHtml = pair.finishedSrc
+        ? '<img src="' + pair.finishedSrc + '" alt="' + pair.finishedTitle + '" class="' + rightImgClass + '" />'
+        : '<div class="placeholder-canvas finished-bg">' +
+            '<span class="placeholder-badge">右側：成品預留</span>' +
+            '<div class="placeholder-title">' + pair.finishedTitle + '</div>' +
+            '<div class="placeholder-path">填入 finishedSrc 即可顯示成品圖片</div>' +
+          '</div>';
+
+      if (sketchSwipe) sketchSwipe.setContent(leftHtml, rightHtml);
+      swipePairDesc.textContent = pair.caption;
+    }
+
+    pairTabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pairTabBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderSketchPair(Number(btn.getAttribute('data-pair')));
+      });
+    });
+
+    renderSketchPair(0);
+
+    /* 銷售與流通：Chart.js 價格對比柱狀圖 + Swiper.js 幻燈片 */
+    (function initTradeSection() {
+      const chartCanvas = document.getElementById('jadePriceChart');
+      const chartNote = document.getElementById('trade-chart-note');
+      const modeBtns = document.querySelectorAll('.trade-mode-btn');
+
+      const datasetsByMode = {
+        grade: {
+          labels: ['日常工藝掛件', '冰糯種飾件', '正陽綠/冰種飾件', '高冰/老坑精品'],
+          values: [2.5, 18, 95, 480],
+          barLabel: '價格走勢示意（依品級）',
+          note: '說明（依品級對比）：由受訪者提供資料，柱形圖高度僅作走勢與價格高低關係參考，實際價值視乎種水、色澤與市場行情浮動。以上資訊僅為相對走勢參考，並非絕對價格。'
+        },
+        channel: {
+          labels: ['原石批發', '分切與雕工', '批發集散市場', '品牌零售/拍賣'],
+          values: [15, 28, 52, 110],
+          barLabel: '價格走勢示意（依流通環節）',
+          note: '說明（依流通環節）：由受訪者提供資料，柱形圖高度僅作走勢與價格高低關係參考，實際價值視乎種水、色澤與市場行情浮動。以上資訊僅為相對走勢參考，並非絕對價格。'
+        }
+      };
+
+      let priceChart = null;
+      if (chartCanvas && typeof Chart === 'function') {
+        const initData = datasetsByMode.grade;
+        priceChart = new Chart(chartCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: initData.labels,
+            datasets: [
+              {
+                label: initData.barLabel,
+                data: initData.values,
+                backgroundColor: [
+                  'rgba(122, 155, 142, 0.78)',
+                  'rgba(196, 163, 90, 0.80)',
+                  'rgba(54, 100, 83, 0.85)',
+                  'rgba(158, 43, 37, 0.85)'
+                ],
+                borderColor: [
+                  '#7A9B8E',
+                  '#C4A35A',
+                  '#366453',
+                  '#9E2B25'
+                ],
+                borderWidth: 1.5,
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top'
+              },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ctx.dataset.label || '走勢參考';
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  display: false
+                },
+                grid: {
+                  color: 'rgba(211, 209, 199, 0.5)'
+                }
+              },
+              x: {
+                grid: {
+                  display: false
+                }
+              }
+            }
+          }
+        });
+
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mode = btn.getAttribute('data-chart-mode');
+            const selected = datasetsByMode[mode];
+            if (!selected || !priceChart) return;
+            modeBtns.forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceChart.data.labels = selected.labels;
+            priceChart.data.datasets[0].label = selected.barLabel;
+            priceChart.data.datasets[0].data = selected.values;
+            priceChart.update();
+            if (chartNote) chartNote.textContent = selected.note;
+          });
+        });
+      }
+
+      const swiperWrapper = document.getElementById('marketSwiperWrapper');
+      if (swiperWrapper) {
+        swiperWrapper.innerHTML = marketSlides.map(function (slide) {
+          return (
+            '<div class="swiper-slide">' +
+              '<div class="market-slide-box"><img src="' + slide.photoSrc + '" alt="' + slide.alt + '" /></div>' +
+              '<div class="market-slide-caption">' + slide.caption + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      if (typeof Swiper === 'function') {
+        new Swiper('#marketSwiper', {
+          loop: true,
+          spaceBetween: 12,
+          // 手動換頁：不自動播放、不允許滑鼠滾輪或拖拽帶動換頁，
+          // 僅以左右箭頭或下方圓點切換，避免滾動頁面時被搶走。
+          autoplay: false,
+          speed: 420,
+          allowTouchMove: false,
+          simulateTouch: false,
+          grabCursor: false,
+          mousewheel: false,
+          keyboard: false,
+          watchOverflow: true,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true
+          },
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev'
+          }
+        });
+      }
+    })();
+
+    /* 第六層：現代生命意義四宮格與點擊聚焦切換 */
+    const lifeQuadGrid = document.getElementById('life-quad-grid');
+    const lifeFocusView = document.getElementById('life-focus-view');
+    const lifeMainPhotoWrap = document.getElementById('life-main-photo-wrap');
+    const lifeSourceBox = document.getElementById('life-source-box');
+    const lifeOtherThumbs = document.getElementById('life-other-thumbs');
+    const lifeDetailTitle = document.getElementById('life-detail-title');
+    const lifeDescBar = document.getElementById('life-desc-bar');
+
+    function renderLifeQuadGrid() {
+      lifeMeaningItems.forEach(function (item, idx) {
+        const box = document.getElementById('life-quad-photo-' + idx);
+        if (!box) return;
+        if (item.photoSrc) {
+          box.innerHTML = '<img src="' + item.photoSrc + '" alt="' + item.shortLabel + '" />';
+        } else {
+          box.innerHTML =
+            '<div class="quad-placeholder">' +
+              '<span class="cutting-placeholder-badge">' + item.shortLabel + '</span>' +
+              '<div style="font-size:0.95rem;font-weight:700;">相片位置（待補充）</div>' +
+            '</div>';
+        }
+      });
+    }
+
+    function selectLifePhoto(activeIdx) {
+      const current = lifeMeaningItems[activeIdx] || lifeMeaningItems[0];
+      if (lifeMainPhotoWrap) {
+        if (current.photoSrc) {
+          lifeMainPhotoWrap.innerHTML = '<img src="' + current.photoSrc + '" alt="' + current.shortLabel + '" />';
+        } else {
+          lifeMainPhotoWrap.innerHTML =
+            '<div class="quad-placeholder">' +
+              '<span class="cutting-placeholder-badge">' + current.shortLabel + '</span>' +
+              '<div style="font-size:1.05rem;font-weight:700;">相片位置（待補充）</div>' +
+            '</div>';
+        }
+      }
+
+      if (lifeSourceBox) {
+        lifeSourceBox.textContent = current.source;
+      }
+
+      if (lifeDetailTitle) {
+        lifeDetailTitle.textContent = current.title;
+      }
+
+      if (lifeDescBar) {
+        const paras = current.paragraphs || [current.description || ''];
+        lifeDescBar.innerHTML = paras.map(function (p) {
+          return '<p>' + p + '</p>';
+        }).join('');
+      }
+
+      if (lifeOtherThumbs) {
+        const others = lifeMeaningItems
+          .map(function (item, idx) { return { item: item, idx: idx }; })
+          .filter(function (entry) { return entry.idx !== activeIdx; });
+
+        lifeOtherThumbs.innerHTML = others.map(function (entry) {
+          const thumbContent = entry.item.photoSrc
+            ? '<img src="' + entry.item.photoSrc + '" alt="' + entry.item.shortLabel + '" />'
+            : '<span>' + entry.item.shortLabel + '</span>';
+          return (
+            '<button type="button" class="life-thumb-btn" data-switch-life="' + entry.idx + '">' +
+              '<div class="life-thumb-frame">' + thumbContent + '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        lifeOtherThumbs.querySelectorAll('[data-switch-life]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectLifePhoto(Number(btn.getAttribute('data-switch-life')));
+          });
+        });
+      }
+
+      if (lifeQuadGrid) lifeQuadGrid.style.display = 'none';
+      if (lifeFocusView) lifeFocusView.classList.add('is-active');
+    }
+
+    renderLifeQuadGrid();
+
+    document.querySelectorAll('.quad-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        selectLifePhoto(Number(card.getAttribute('data-life-idx')));
+      });
+    });
+
+    document.getElementById('life-back-btn').addEventListener('click', function () {
+      if (lifeFocusView) lifeFocusView.classList.remove('is-active');
+      if (lifeQuadGrid) lifeQuadGrid.style.display = 'grid';
+    });
+
+    /* 結語三層滾動切換 */
+    const epilogueItems = Array.from(document.querySelectorAll('.epilogue-layer-item'));
+    const epilogueDots = Array.from(document.querySelectorAll('.epilogue-dot-btn'));
+    const epilogueStage = document.getElementById('epilogue-scroll-stage');
+    const epilogueCounter = document.getElementById('epilogue-counter');
+    let currentEpilogueIdx = 0;
+    let wheelLock = false;
+
+    function setEpilogueLayer(idx) {
+      const total = epilogueItems.length;
+      currentEpilogueIdx = Math.max(0, Math.min(total - 1, idx));
+      epilogueItems.forEach(function (el, i) {
+        el.classList.toggle('is-active', i === currentEpilogueIdx);
+      });
+      epilogueDots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === currentEpilogueIdx);
+      });
+      if (epilogueCounter) {
+        epilogueCounter.textContent = (currentEpilogueIdx + 1) + ' / ' + total;
+      }
+    }
+
+    if (epilogueStage) {
+      epilogueStage.addEventListener('wheel', function (e) {
+        // 只有在結語區佔據畫面主要位置時才攔截滾輪
+        const rect = epilogueStage.getBoundingClientRect();
+        const sectionMid = rect.top + rect.height * 0.5;
+        const viewportMid = window.innerHeight * 0.5;
+        const inActiveZone = Math.abs(sectionMid - viewportMid) < window.innerHeight * 0.35;
+        if (!inActiveZone) return;
+
+        const delta = e.deltaY;
+        const threshold = 24;
+        const canMoveDown = delta > threshold && currentEpilogueIdx < epilogueItems.length - 1;
+        const canMoveUp = delta < -threshold && currentEpilogueIdx > 0;
+
+        if (canMoveDown || canMoveUp) {
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          setEpilogueLayer(currentEpilogueIdx + (canMoveDown ? 1 : -1));
+          setTimeout(function () { wheelLock = false; }, 320);
+        }
+        // 到達第一層／最後一層時不攔截，讓頁面正常捲動離開結語區
+      }, { passive: false });
+    }
+
+    document.getElementById('epilogue-prev').addEventListener('click', function () {
+      setEpilogueLayer(Math.max(0, currentEpilogueIdx - 1));
+    });
+
+    document.getElementById('epilogue-next').addEventListener('click', function () {
+      setEpilogueLayer(Math.min(epilogueItems.length - 1, currentEpilogueIdx + 1));
+    });
+
+    epilogueDots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        setEpilogueLayer(Number(dot.getAttribute('data-epilogue-dot')));
+      });
+    });
+
+    /* 頂部章節條與側邊圓點導航同步 */
+    const topChapterLinks = document.querySelectorAll('.top-chapter-link');
+    const topChapterSections = Array.from(topChapterLinks).map(function (link) {
+      const targetId = link.getAttribute('data-ch-target');
+      return document.getElementById(targetId);
+    });
+
+    const navDots = document.querySelectorAll('.side-nav a');
+    const navSections = Array.from(navDots).map(function (link) {
+      const targetId = link.getAttribute('href').replace('#', '');
+      return document.getElementById(targetId);
+    });
+
+    /* 量測各章節的實際起點（含 sticky 頂欄高度補償），並在版面變動時重新量測 */
+    let chapterTops = [];
+    let sideTops = [];
+
+    function measureChapterTops() {
+      const topBar = document.querySelector('.top-chapter-bar') || document.querySelector('.top-bar');
+      const barOffset = topBar ? topBar.getBoundingClientRect().height : 0;
+      const probe = window.innerHeight * 0.42 - barOffset;
+
+      chapterTops = topChapterSections.map(function (sec) {
+        if (!sec) return Infinity;
+        return sec.getBoundingClientRect().top + window.scrollY - probe;
+      });
+
+      sideTops = navSections.map(function (sec) {
+        if (!sec) return Infinity;
+        return sec.getBoundingClientRect().top + window.scrollY - probe;
+      });
+    }
+
+    function resolveIndex(tops) {
+      let idx = 0;
+      for (let i = 0; i < tops.length; i++) {
+        if (window.scrollY >= tops[i]) idx = i;
+      }
+      return idx;
+    }
+
+    function updateNavigationState() {
+      // 到達頁底時直接標示最後一章，避免尾段章節過矮而永遠無法觸發
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+
+      const topIdx = atBottom ? topChapterSections.length - 1 : resolveIndex(chapterTops);
+      topChapterLinks.forEach(function (link, idx) {
+        link.classList.toggle('is-active', idx === topIdx);
+      });
+
+      const sideIdx = atBottom ? navSections.length - 1 : resolveIndex(sideTops);
+      navDots.forEach(function (dot, idx) {
+        dot.classList.toggle('active', idx === sideIdx);
+      });
+    }
+
+    /* 以 rAF 節流：每幀最多計算一次，避免滾動事件堆積造成指示滯後 */
+    let navTicking = false;
+    function onScrollForNav() {
+      if (navTicking) return;
+      navTicking = true;
+      window.requestAnimationFrame(function () {
+        updateNavigationState();
+        navTicking = false;
+      });
+    }
+
+    measureChapterTops();
+    updateNavigationState();
+
+    window.addEventListener('scroll', onScrollForNav, { passive: true });
+    window.addEventListener('resize', function () {
+      measureChapterTops();
+      updateNavigationState();
+    });
+    window.addEventListener('load', function () {
+      measureChapterTops();
+      updateNavigationState();
+    });
+    // 影像載入會改變版面高度，需重新量測章節位置
+    document.querySelectorAll('#epilogue-stage img, #life-meaning-stage img').forEach(function (img) {
+      if (!img.complete) {
+        img.addEventListener('load', measureChapterTops);
+      }
+    });
+    if (typeof ResizeObserver === 'function') {
+      const navResizeObserver = new ResizeObserver(function () {
+        measureChapterTops();
+        updateNavigationState();
+      });
+      navResizeObserver.observe(document.body);
+    }
+
+    /* ===== 賭石判斷互動：哪批原石價格更高 ===== */
+    (function initGambleGame(){
+      const root = document.getElementById('gamble-game');
+      if (!root) return;
+
+      const cards    = root.querySelectorAll('.gamble-option-card');
+      const radios   = root.querySelectorAll('input[name="gamble-choice"]');
+      const submit   = document.getElementById('gamble-submit');
+      const result   = document.getElementById('gamble-result');
+      const badge    = document.getElementById('result-badge');
+      const titleEl  = document.getElementById('result-title');
+      const textEl   = document.getElementById('result-text');
+      const insightEl= document.getElementById('result-insight');
+      const again    = document.getElementById('gamble-again');
+
+      const correct = 'a';
+
+      const outcomes = {
+        a: {
+          badge: '判斷正確！',
+          cls: 'hit',
+          title: '此批更值錢！',
+          text: '這批玉石為「鐵龍生」，名稱源自緬語「滿綠色」的音譯，呈鮮豔飽滿的綠色。翡翠十分重視「色」與「種」。此批整體色濃且分佈均勻，而且重量達9KG，有很多可出貨的部位。',
+          insight: '在行內，「色正、種老、水頭足」三項俱全的料會很貴。這批貨的綠色很飽滿，雖部分位置有裂，但石頭很大很重，能用的部分很多。'
+        },
+        b: {
+          badge: '判斷錯誤！',
+          cls: 'miss',
+          title: '此批其實更便宜！',
+          text: '這批玉石為「白底青」，緬甸翡翠中較為常見且辨識度高的品種，在雪白或淺灰白的底色上，分布著鮮豔明亮的綠色色帶，白綠對比鮮明。這批石頭雖然局部有陽綠，但棉絮較多，能出高價貨的部位少。',
+          insight: '賭石場上常見的陷阱就是「被一點綠迷惑」。一條綠色帶確實吸睛，但如果周圍都是棉絮與裂綹，那件玉料做出來的成品可能連本錢都賺不回。'
+        }
+      };
+
+      function selectCard(value){
+        radios.forEach(function (r){
+          r.checked = (r.value === value);
+          r.closest('.gamble-option-card').classList.toggle('is-selected', r.checked);
+        });
+        submit.disabled = false;
+      }
+
+      cards.forEach(function (card){
+        card.addEventListener('click', function (e){
+          if (e.target.tagName === 'INPUT') return;
+          const input = card.querySelector('input');
+          if (input) selectCard(input.value);
+        });
+        card.addEventListener('keydown', function (e){
+          if (e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            const input = card.querySelector('input');
+            if (input) selectCard(input.value);
+          }
+        });
+      });
+
+      radios.forEach(function (radio){
+        radio.addEventListener('change', function (){
+          selectCard(radio.value);
+        });
+      });
+
+      submit.addEventListener('click', function (){
+        const checked = root.querySelector('input[name="gamble-choice"]:checked');
+        if (!checked) return;
+        const choice = checked.value;
+        const data = outcomes[choice];
+        badge.textContent = data.badge;
+        badge.className = 'result-badge ' + data.cls;
+        titleEl.textContent = data.title;
+        textEl.textContent = data.text;
+        insightEl.textContent = data.insight;
+        result.classList.add('is-show');
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      if (again){
+        again.addEventListener('click', function (){
+          result.classList.remove('is-show');
+          radios.forEach(function (r){ r.checked = false; });
+          cards.forEach(function (c){ c.classList.remove('is-selected'); });
+          submit.disabled = true;
+          root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
